@@ -1,0 +1,7 @@
+axis,variant,rf20vl_mAP,cdfsod_mAP,notes
+Encoder,"DINOv3-ViT-L (300M, Pure 9-Stream, 1.7 GB)",33.85,42.99,"23x smaller encoder, 0 VLM"
+Encoder,"DINOv3-ViT-L (300M, +Own Rescue, No SAHI, 1.7 GB)",35.21,43.55,CD-FSOD vs 7B p=0.219; beats 7B on ArTaxOr & NEU-DET
+Encoder,"DINOv3-ViT-7B (7B, Full Vision-Only)",36.88,43.94,"Full pure-vision backbone, 0 VLM"
+VLM Judge,Vision-Only (0 VLM),36.88,43.94,0 VLM crops
+VLM Judge,"Qwen3-VL-8B (Uniform K=16, Single-GPU 23 GB)",38.79,44.03,4x smaller VLM; RF20-VL excl. water-meter p=0.00214
+VLM Judge,"Qwen3-VL-32B (Uniform K=16, 2x A100)",38.62,44.12,RF20-VL vs 8B p=0.404; CD-FSOD vs 8B p=0.250

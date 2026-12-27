@@ -1,0 +1,9 @@
+benchmark,method,ECE,Brier,Precision_at_0.5,FP_rate_at_0.5,N_det_above_0.5
+Roboflow-20VL (20 doms),Uncalibrated Text Detector,0.0358,0.0959,0.6771,0.3229,3499
+Roboflow-20VL (20 doms),Uncalibrated Visual Detector,0.176,0.1221,0.3077,0.6923,36797
+Roboflow-20VL (20 doms),PriMP (KBS 2026),0.1288,0.1088,0.4749,0.5251,14188
+Roboflow-20VL (20 doms),"AdaProto-ICL (Vision-Only, Calibrated)",0.0392,0.0409,0.5957,0.4043,35123
+CD-FSOD (6 doms),Uncalibrated Text Detector,0.0969,0.024,0.5948,0.4052,4344
+CD-FSOD (6 doms),Uncalibrated Visual Detector,0.132,0.0662,0.3805,0.6195,20995
+CD-FSOD (6 doms),PriMP (KBS 2026),0.1749,0.0485,0.2412,0.7588,18019
+CD-FSOD (6 doms),"AdaProto-ICL (Vision-Only, Calibrated)",0.0391,0.0186,0.4182,0.5818,35774

@@ -1,0 +1,358 @@
+{
+  "P1_1_override_threshold_sweep_rf20vl_32b": {
+    "ov_loo_0.20": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    },
+    "ov_loo_0.25": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    },
+    "ov_loo_0.30": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    },
+    "ov_loo_0.35_def": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    },
+    "ov_loo_0.40": {
+      "mean_mAP": 37.473,
+      "n_override": 3,
+      "override_domains": [
+        "all-elements",
+        "orionproducts",
+        "water-meter"
+      ]
+    },
+    "ov_loo_0.50": {
+      "mean_mAP": 37.473,
+      "n_override": 3,
+      "override_domains": [
+        "all-elements",
+        "orionproducts",
+        "water-meter"
+      ]
+    },
+    "ov_acc_0.75": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    },
+    "ov_acc_0.80": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    },
+    "ov_acc_0.90": {
+      "mean_mAP": 38.634,
+      "n_override": 1,
+      "override_domains": [
+        "water-meter"
+      ]
+    }
+  },
+  "P1_1_rf20vl_f4_excluding_water_meter_19dom": {
+    "32b": {
+      "n": 19,
+      "mean_A": 38.568,
+      "mean_B": 38.198,
+      "mean_delta": 0.37,
+      "median_delta": 0.018,
+      "bootstrap_95ci": [
+        0.127,
+        0.635
+      ],
+      "wins_ties_losses": [
+        10,
+        5,
+        4
+      ],
+      "wilcoxon_stat": 16.0,
+      "wilcoxon_p_two_sided": 0.0202637,
+      "wilcoxon_p_greater": 0.0101318
+    },
+    "8b": {
+      "n": 19,
+      "mean_A": 38.581,
+      "mean_B": 38.198,
+      "mean_delta": 0.384,
+      "median_delta": 0.34,
+      "bootstrap_95ci": [
+        0.184,
+        0.592
+      ],
+      "wins_ties_losses": [
+        12,
+        3,
+        4
+      ],
+      "wilcoxon_stat": 12.0,
+      "wilcoxon_p_two_sided": 0.00213623,
+      "wilcoxon_p_greater": 0.00106812
+    }
+  },
+  "P1_3_uniform_max_boxes_16_rf20vl": {
+    "32b_mean_mAP": 38.6236,
+    "32b_water_meter": {
+      "mAP": 39.6824,
+      "AP50": 75.8703,
+      "AP75": 41.3159,
+      "regime": "OVERRIDE"
+    },
+    "8b_mean_mAP": 38.7901,
+    "8b_water_meter": {
+      "mAP": 42.7605,
+      "AP50": 81.1588,
+      "AP75": 43.8686,
+      "regime": "OVERRIDE"
+    }
+  },
+  "P1_4_cdfsod_tau_vs_sweep_32b": {
+    "tau_vs_0.70": {
+      "mean_mAP": 44.065,
+      "skipped_domains": [
+        "ArTaxOr",
+        "Clipart1k",
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 2792,
+      "skipped_pct": 32.2
+    },
+    "tau_vs_0.75": {
+      "mean_mAP": 44.065,
+      "skipped_domains": [
+        "ArTaxOr",
+        "Clipart1k",
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 2792,
+      "skipped_pct": 32.2
+    },
+    "tau_vs_0.80": {
+      "mean_mAP": 44.117,
+      "skipped_domains": [
+        "ArTaxOr",
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 2292,
+      "skipped_pct": 26.5
+    },
+    "tau_vs_0.85": {
+      "mean_mAP": 44.117,
+      "skipped_domains": [
+        "ArTaxOr",
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 2292,
+      "skipped_pct": 26.5
+    },
+    "tau_vs_0.90": {
+      "mean_mAP": 44.117,
+      "skipped_domains": [
+        "ArTaxOr",
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 2292,
+      "skipped_pct": 26.5
+    },
+    "tau_vs_0.95": {
+      "mean_mAP": 44.117,
+      "skipped_domains": [
+        "ArTaxOr",
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 2292,
+      "skipped_pct": 26.5
+    },
+    "tau_vs_1.05": {
+      "mean_mAP": 44.055,
+      "skipped_domains": [
+        "DeepFish"
+      ],
+      "skipped_query_imgs": 909,
+      "skipped_pct": 10.5
+    }
+  },
+  "P1_5_strict_2backbone_adaproto_vs_primp": {
+    "rf20vl_20dom": {
+      "n": 20,
+      "mean_A": 23.877,
+      "mean_B": 12.776,
+      "mean_delta": 11.1,
+      "median_delta": 9.611,
+      "bootstrap_95ci": [
+        6.907,
+        16.16
+      ],
+      "wins_ties_losses": [
+        19,
+        0,
+        1
+      ],
+      "wilcoxon_stat": 2.0,
+      "wilcoxon_p_two_sided": 5.72205e-06,
+      "wilcoxon_p_greater": 2.86102e-06
+    },
+    "rf20vl_per_domain": {
+      "actions": {
+        "adaproto_2bb": 8.999,
+        "primp": 3.4055
+      },
+      "aerial-airport": {
+        "adaproto_2bb": 44.0067,
+        "primp": 42.0702
+      },
+      "all-elements": {
+        "adaproto_2bb": 14.5182,
+        "primp": 3.5871
+      },
+      "aquarium-combined": {
+        "adaproto_2bb": 35.3608,
+        "primp": 16.6358
+      },
+      "defect-detection": {
+        "adaproto_2bb": 18.0108,
+        "primp": 4.0678
+      },
+      "dentalai": {
+        "adaproto_2bb": 1.7308,
+        "primp": 0.1923
+      },
+      "flir-camera-objects": {
+        "adaproto_2bb": 35.538,
+        "primp": 35.8549
+      },
+      "gwhd2021": {
+        "adaproto_2bb": 18.3259,
+        "primp": 17.0138
+      },
+      "lacrosse-object-detection": {
+        "adaproto_2bb": 19.8607,
+        "primp": 7.0655
+      },
+      "new-defects-in-wood": {
+        "adaproto_2bb": 16.0179,
+        "primp": 4.2215
+      },
+      "orionproducts": {
+        "adaproto_2bb": 8.4514,
+        "primp": 0.1598
+      },
+      "paper-parts": {
+        "adaproto_2bb": 23.7609,
+        "primp": 0.8217
+      },
+      "recode-waste": {
+        "adaproto_2bb": 29.3868,
+        "primp": 13.6073
+      },
+      "soda-bottles": {
+        "adaproto_2bb": 17.8563,
+        "primp": 6.2917
+      },
+      "the-dreidel-project": {
+        "adaproto_2bb": 35.9789,
+        "primp": 10.5951
+      },
+      "trail-camera": {
+        "adaproto_2bb": 60.6764,
+        "primp": 52.7702
+      },
+      "water-meter": {
+        "adaproto_2bb": 3.7233,
+        "primp": 0.1387
+      },
+      "wb-prova": {
+        "adaproto_2bb": 58.3455,
+        "primp": 13.9165
+      },
+      "wildfire-smoke": {
+        "adaproto_2bb": 26.9461,
+        "primp": 23.1048
+      },
+      "x-ray-id": {
+        "adaproto_2bb": 0.039,
+        "primp": 0.0035
+      }
+    },
+    "cdfsod_6dom": {
+      "n": 6,
+      "mean_A": 35.647,
+      "mean_B": 14.095,
+      "mean_delta": 21.552,
+      "median_delta": 13.559,
+      "bootstrap_95ci": [
+        8.367,
+        42.782
+      ],
+      "wins_ties_losses": [
+        6,
+        0,
+        0
+      ],
+      "wilcoxon_stat": 0.0,
+      "wilcoxon_p_two_sided": 0.03125,
+      "wilcoxon_p_greater": 0.015625
+    },
+    "cdfsod_per_domain": {
+      "ArTaxOr": {
+        "adaproto_2bb": 72.8735,
+        "primp": 0.7712
+      },
+      "Clipart1k": {
+        "adaproto_2bb": 52.4364,
+        "primp": 39.1687
+      },
+      "DIOR": {
+        "adaproto_2bb": 17.4064,
+        "primp": 3.5553
+      },
+      "DeepFish": {
+        "adaproto_2bb": 37.9486,
+        "primp": 35.5601
+      },
+      "NEU-DET": {
+        "adaproto_2bb": 12.4796,
+        "primp": 1.9508
+      },
+      "UODD": {
+        "adaproto_2bb": 20.7376,
+        "primp": 3.5634
+      }
+    }
+  },
+  "P1_8_primp_calibration_ece": {
+    "rf20vl": {
+      "ece": 0.1288,
+      "brier": 0.1088,
+      "prec_at_05": 0.4749,
+      "fp_rate_at_05": 0.5251,
+      "n_above_05": 14188
+    },
+    "cdfsod": {
+      "ece": 0.1749,
+      "brier": 0.0485,
+      "prec_at_05": 0.2412,
+      "fp_rate_at_05": 0.7588,
+      "n_above_05": 18019
+    }
+  },
+  "elapsed_s": 1179.5
+}

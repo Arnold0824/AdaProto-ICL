@@ -1,0 +1,65 @@
+# Roboflow-20VL (EvalAI #2672 In-Context Prompting Track) Master Config
+project: AdaProto-ICL
+benchmark: roboflow_20vl
+evalai_challenge_id: 2672
+track: in_context_prompting   # STRICTLY 0-gradient, all backbones frozen
+strict_zero_gradient: true
+zero_based_category_id: true  # MUST download via rf100vl.download_rf20vl_fsod()
+
+paths:
+  data_root: data/rf20vl_fsod
+  cache_root: data/feature_cache/rf20vl
+  output_root: experiments/rf20vl
+
+tiers:
+  legacy:
+    vlm_engine: Qwen/Qwen3-VL-32B-Instruct   # also support Qwen/Qwen3-VL-8B-Instruct
+    vlm_engine_light: Qwen/Qwen3-VL-8B-Instruct
+    text_detector: iSEE-Laboratory/llmdet_large
+    text_detector_classic: IDEA-Research/grounding-dino-base
+    visual_engine: google/owlv2-large-patch14-ensemble
+    prototype_encoder: facebook/dinov2-large
+    use_mask_tightening: false
+  frontier:
+    vlm_engine: Qwen/Qwen3-VL-8B-Instruct    # Primary single-GPU VLM Judge (38.79 mAP uniform K=16); 32B Instruct (38.62 mAP) supported via --vlm_model
+    text_detector: iSEE-Laboratory/llmdet_large
+    visual_engine: facebook/sam3             # Promptable Concept + Image Exemplar
+    prototype_encoder: facebook/dinov3-vit7b16-pretrain-lvd1689m
+    prototype_encoder_light: facebook/dinov3-vitl16-pretrain-lvd1689m
+    use_mask_tightening: true
+
+modules:
+  proposals:
+    topk_per_image: 150
+    min_score_threshold: 0.02
+    exemplar_box_expand_ratio: 1.15
+  db_proto:
+    num_sub_prototypes: 3                    # cosine k-means per class on 10-shot masks
+    hard_neg_iou_max: 0.10
+    hard_neg_topk_per_support_img: 15
+    shrinkage_alpha: 0.50                    # Fisher within-class shrinkage on support covariance
+    whitening_mode: within_class
+    lambda_bg: 0.35
+    lambda_inter: 0.20
+  loo_gate:
+    mode: image_loo_with_instance_fallback   # auto-fallback to instance-LOO if class <= 2 images
+    tau_gate: 0.10
+    prior_epsilon: 0.02
+    calibration: monotonic_1d_temperature    # 0-gradient 1D grid/Newton calibration on LOO only
+    wbf_iou_thr: 0.55
+  u_judge:
+    trigger_ratio: 0.20                      # Pareto sweep: [0.0, 0.10, 0.20, 0.50, 1.0]
+    beta_disagreement: 1.0
+    gamma_judge: 0.65
+    grid_layout: 2x2_crop_context_2pos_1neg
+
+eval_targets:
+  official_icp_rank1_lababa: 36.15
+  official_icp_rank2_mrucas: 35.67
+  official_baseline_detpo_qwen3: 21.64
+  official_baseline_detpo_gemini3: 26.25
+  verified_adaproto_2bb_map: 23.88
+  verified_adaproto_legacy_map: 24.81
+  verified_adaproto_vision_only_map: 36.88
+  verified_adaproto_8b_map: 38.79
+  verified_adaproto_32b_map: 38.62

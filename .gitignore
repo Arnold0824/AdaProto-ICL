@@ -1,0 +1,55 @@
+# Python / Build / Test
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+
+# Pretrained Weights, Checkpoints & Feature Caches (NEVER COMMIT)
+checkpoints/
+cache/
+hf_cache/
+caches/
+models/
+weights/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.onnx
+*.h5
+*.msgpack
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Datasets & Large External Assets (NEVER COMMIT)
+data/*
+!data/README.md
+external/
+submission_package/
+figures/
+experiments/visual_cases/raw/
+experiments/visual_cases/sheets/
+experiments/visual_cases/visual_cases_boxes.json
+
+# Logs & OS Artifacts
+logs/
+*.log
+wandb/
+.DS_Store
+Thumbs.db

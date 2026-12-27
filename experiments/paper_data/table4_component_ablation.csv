@@ -1,0 +1,11 @@
+variant,mAP,AP50,AP75,mean_domain_AP75_over_AP50,delta_mAP_vs_full_vision,full_vs_variant_WTL,wilcoxon_p
+"Base 9-Stream (No Rescue, No S-BMA)",34.07,56.28,34.53,0.573,-2.81,16/2/2,7.62939e-05
+"+Dense-Proto & Crop-Zoom (No Snap, No S-BMA)",34.95,58.57,35.05,0.5632,-1.93,16/2/2,0.000106812
+w/o S-BMA (No Box Margin Alignment),35.43,60.01,35.12,0.5641,-1.45,14/5/1,0.000610352
+w/o PU-LOO-Gate (Uniform Stream Fusion),35.63,58.12,36.77,0.5966,-1.25,13/0/7,0.0758514
+w/o Foreground Mask Purification,36.11,59.5,36.69,0.5927,-0.77,15/0/5,0.0153122
+Post-Fusion S-BMA Only,36.29,60.24,36.68,0.5851,-0.59,13/5/2,0.00836182
+w/o Dual-LDA (Cosine Prototype Only),36.42,59.58,36.62,0.5964,-0.46,10/3/7,0.263321
+Full AdaProto-ICL (Vision-Only),36.88,60.65,37.26,0.592,0.0,—,
+w/o PU Mask (LOO-Gate Only Disabled),37.09,60.74,37.85,0.5979,0.21,7/3/10,0.120209
+w/o PU Mask (All PU Filtering Disabled),37.13,60.64,37.89,0.6016,0.25,11/0/9,0.430433

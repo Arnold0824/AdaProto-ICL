@@ -1,0 +1,56 @@
+# CD-FSOD (6 Cross-Domain Few-Shot Object Detection Benchmarks) Master Config
+project: AdaProto-ICL
+benchmark: cd_fsod
+strict_zero_gradient: true
+
+paths:
+  data_root: data/cd_fsod
+  cache_root: data/feature_cache/cd_fsod
+  output_root: experiments/cd_fsod
+
+datasets:
+  - ArTaxOr
+  - Clipart1k
+  - DIOR
+  - DeepFish
+  - NEU-DET
+  - UODD
+
+protocol:
+  shots: [1, 5, 10]
+  seeds: [20261215, 20261216, 20261217]      # Date-anchored 3-seed mean +/- std + Wilcoxon signed-rank test
+  metric: coco_map_50_95
+
+same_journal_sota_repro:
+  primp:
+    paper: "PriMP (Knowledge-Based Systems, 2026, Vol. 351, 116599)"
+    repo: https://github.com/liuwy509/PriMP
+    local_path: external/PriMP
+    diagnose_entropy_gate_failure: true
+
+tiers:
+  legacy:
+    vlm_engine: Qwen/Qwen3-VL-32B-Instruct
+    vlm_engine_light: Qwen/Qwen3-VL-8B-Instruct
+    text_detector: IDEA-Research/grounding-dino-base
+    visual_engine: google/owlv2-large-patch14-ensemble
+    prototype_encoder: facebook/dinov2-large
+  frontier:
+    vlm_engine: Qwen/Qwen3-VL-32B-Instruct   # Also evaluated with Qwen/Qwen3-VL-8B-Instruct for cross-scale VLM scaling
+    text_detector: iSEE-Laboratory/llmdet_large
+    visual_engine: facebook/sam3
+    prototype_encoder: facebook/dinov3-vit7b16-pretrain-lvd1689m
+    prototype_encoder_light: facebook/dinov3-vitl16-pretrain-lvd1689m
+
+modules:
+  db_proto:
+    num_sub_prototypes: 3                    # automatically capped at K for 1-shot
+    shrinkage_alpha: 0.15
+    lambda_bg: 0.35
+    lambda_inter: 0.20
+  loo_gate:
+    mode: image_loo_with_instance_fallback   # for 1-shot, falls back to support-self + patch-LOO
+    tau_gate: 0.10
+  u_judge:
+    trigger_ratio: 0.20
+    gamma_judge: 0.65

@@ -1,0 +1,11 @@
+year,method,venue,regime,mAP,AP50,AP75,notes
+2023,OWLv2-Large,NeurIPS 2023 (CCF-A),Zero-Shot Open-Vocab,13.23,,,Visual query baseline
+2024,GroundingDINO-Base,ECCV 2024 (Vision Top),Zero-Shot Open-Vocab,13.89,,,Text detector baseline
+2024,CD-ViTO,ECCV 2024 (Vision Top),Gradient Fine-Tuned (ViT-L/14),29.62,,,Published Table 1 avg 29.6 (exact 6-dom mean 29.62)
+2026,PriMP,Knowledge-Based Systems 2026 (Q1 Top),Training-Free (2-BB),14.09,,,GroundingDINO-B + DINOv2-L; ECE=0.1749
+2026,"AdaProto-ICL (2-BB, Ours)",Ours (Controlled 2-BB),Training-Free (Same 2-BB as PriMP),35.65,,,2.53x PriMP; +6.03 vs fine-tuned CD-ViTO; 6/0/0
+2026,"AdaProto-ICL (Legacy, Ours)",Ours (Pre-2024 3-BB),Training-Free (0 VLM),32.71,,,2.32x PriMP; 6/0/0; p=0.03125
+2026,"AdaProto-ICL-Lite (300M, Ours)",Ours (Lightweight 1.7 GB),"Training-Free (0 VLM, 23x smaller)",43.55,67.33,44.47,Statistically indistinguishable from 7B (p=0.219)
+2026,"AdaProto-ICL (Vision-Only, Ours)",Ours (Pure Vision),Training-Free (0 VLM),43.94,67.8,45.05,+14.32 vs CD-ViTO; 6/0/0; ECE=0.0391
+2026,"AdaProto-ICL (8B, Ours)",Ours (Primary Single-GPU 23 GB),Training-Free (+VS-U-Judge),44.03,67.94,45.17,+14.41 vs CD-ViTO; vs 32B p=0.250; prunes 26.5% imgs
+2026,"AdaProto-ICL (32B, Ours)",Ours (Full + Qwen3-VL-32B),Training-Free (+VS-U-Judge),44.12,68.09,45.25,3.13x PriMP; +14.50 vs CD-ViTO; 0 negative transfer

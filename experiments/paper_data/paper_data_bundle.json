@@ -1,0 +1,1113 @@
+{
+  "nomenclature": {
+    "primary_method": "AdaProto-ICL (8B, Uniform K=16)",
+    "variants": {
+      "AdaProto-ICL (2-BB)": "Controlled 2-backbone tier (identical backbones to PriMP, 0 VLM)",
+      "AdaProto-ICL (Legacy)": "Pre-2024 3-backbone tier (+OWLv2 visual query, 0 VLM)",
+      "AdaProto-ICL-Lite (300M)": "Lightweight DINOv3-ViT-L (300M, 1.7 GB VRAM) + own Rescue (no 2x2 SAHI, 0 VLM)",
+      "AdaProto-ICL (Vision-Only)": "Full 0-gradient closed-form visual system (DINOv3-7B, 0 VLM)",
+      "AdaProto-ICL (8B)": "Primary full system with single-GPU Qwen3-VL-8B VS-U-Judge (strictly uniform K=16)",
+      "AdaProto-ICL (32B)": "Cross-scale VLM variant with Qwen3-VL-32B VS-U-Judge"
+    },
+    "modules": {
+      "MP-DLDA": "Mask-Purified Dual-LDA Prototype Bank",
+      "PU-LOO-Gate": "Positive-Unlabeled Leave-One-Out Domain Gating",
+      "S-BMA": "Support-Anchored Box Margin Alignment",
+      "Support-Triggered Rescue": "Dense-Proto 896px + Crop-Zoom 224px (ViT-L) + Proto-Snap + 2x2 SAHI",
+      "VS-U-Judge": "Vision-Saturation Guarded 4-Regime Uncertainty VLM Judge"
+    }
+  },
+  "evalai_submission_record": {
+    "challenge_id": 2672,
+    "track": "In-Context Prompting Track",
+    "team_name": "AdaProto-ICL",
+    "submission_id": 592776,
+    "submitted_at_cst": "2026-12-27 11:15:25 CST",
+    "file": "submission_package/evalai2672_adaproto_icl_8b_uniform16.zip",
+    "verified_local_pycocotools_mAP": 38.7901
+  },
+  "table1_rf20vl_main": [
+    {
+      "year": 2023,
+      "method": "OWLv2-Large",
+      "venue": "NeurIPS 2023 (CCF-A)",
+      "regime": "Zero-Shot Open-Vocab",
+      "mAP": 10.87,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Visual query baseline"
+    },
+    {
+      "year": 2025,
+      "method": "LLMDet-Large",
+      "venue": "CVPR 2025 (CCF-A)",
+      "regime": "Zero-Shot Open-Vocab",
+      "mAP": 12.7,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Text detector baseline"
+    },
+    {
+      "year": 2026,
+      "method": "PriMP",
+      "venue": "Knowledge-Based Systems 2026 (Q1 Top)",
+      "regime": "Training-Free (2-BB)",
+      "mAP": 12.78,
+      "AP50": "",
+      "AP75": "",
+      "notes": "LLMDet-L + DINOv2-L; ECE=0.1288"
+    },
+    {
+      "year": 2026,
+      "method": "Qwen3-VL-32B (Inst.)",
+      "venue": "CVPR 2026 RF20-VL Official Baseline",
+      "regime": "Training-Free (VLM)",
+      "mAP": 13.88,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Official EvalAI leaderboard"
+    },
+    {
+      "year": 2026,
+      "method": "DetPO (Qwen3-30B)",
+      "venue": "CVPR 2026 RF20-VL Official Baseline",
+      "regime": "Training-Free (Prompt Opt.)",
+      "mAP": 21.64,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Iterative text-prompt optimization"
+    },
+    {
+      "year": 2026,
+      "method": "HUST-OROP (#6)",
+      "venue": "CVPR 2026 RF20-VL Leaderboard",
+      "regime": "In-Context Prompting",
+      "mAP": 23.11,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Official EvalAI leaderboard"
+    },
+    {
+      "year": 2026,
+      "method": "DetPO (Gemini-3)",
+      "venue": "CVPR 2026 RF20-VL Official Baseline",
+      "regime": "Training-Free (Prompt Opt.)",
+      "mAP": 26.25,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Official EvalAI leaderboard"
+    },
+    {
+      "year": 2026,
+      "method": "Tahakom_Team (#4)",
+      "venue": "CVPR 2026 RF20-VL Leaderboard",
+      "regime": "In-Context Prompting",
+      "mAP": 29.79,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Official EvalAI leaderboard"
+    },
+    {
+      "year": 2026,
+      "method": "xmu-mac-automl (#3)",
+      "venue": "CVPR 2026 RF20-VL Leaderboard",
+      "regime": "In-Context Prompting",
+      "mAP": 30.51,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Official EvalAI leaderboard"
+    },
+    {
+      "year": 2026,
+      "method": "MR_UCAS (#2)",
+      "venue": "CVPR 2026 RF20-VL Leaderboard",
+      "regime": "In-Context Prompting",
+      "mAP": 35.67,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Official EvalAI leaderboard"
+    },
+    {
+      "year": 2026,
+      "method": "lababa (#1)",
+      "venue": "CVPR 2026 RF20-VL Leaderboard",
+      "regime": "In-Context Prompting",
+      "mAP": 36.15,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Prior #1 public SOTA"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (2-BB, Ours)",
+      "venue": "Ours (Controlled 2-BB)",
+      "regime": "Training-Free (Same 2-BB as PriMP)",
+      "mAP": 23.88,
+      "AP50": "",
+      "AP75": "",
+      "notes": "1.87x PriMP; W/T/L=19/0/1; p=5.72e-6"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (Legacy, Ours)",
+      "venue": "Ours (Pre-2024 3-BB)",
+      "regime": "Training-Free (0 VLM)",
+      "mAP": 24.81,
+      "AP50": "",
+      "AP75": "",
+      "notes": "1.94x PriMP; W/T/L=18/0/2; p=1.34e-5"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL-Lite (300M, Ours)",
+      "venue": "Ours (Lightweight 1.7 GB)",
+      "regime": "Training-Free (0 VLM, 23x smaller)",
+      "mAP": 35.21,
+      "AP50": 57.99,
+      "AP75": 35.48,
+      "notes": "DINOv3-ViT-L (300M) without 2x2 SAHI"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (Vision-Only, Ours)",
+      "venue": "Ours (Pure Vision)",
+      "regime": "Training-Free (0 VLM)",
+      "mAP": 36.88,
+      "AP50": 60.65,
+      "AP75": 37.26,
+      "notes": "Beats #1 lababa (+0.73) with 0 VLM; ECE=0.0392"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (32B, Uniform K=16, Ours)",
+      "venue": "Ours (Full + Qwen3-VL-32B)",
+      "regime": "Training-Free (+VS-U-Judge)",
+      "mAP": 38.62,
+      "AP50": 63.89,
+      "AP75": 39.1,
+      "notes": "K<=32: 38.63; excl. water-meter 19-dom p=0.0203"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (8B, Uniform K=16, Ours)",
+      "venue": "Ours (Primary Single-GPU 23 GB)",
+      "regime": "Training-Free (+VS-U-Judge)",
+      "mAP": 38.79,
+      "AP50": 64.14,
+      "AP75": 39.25,
+      "notes": "Primary; +2.64 vs #1; K<=32: 38.80; excl. water-meter p=0.00214"
+    }
+  ],
+  "table2_cdfsod_main": [
+    {
+      "year": 2023,
+      "method": "OWLv2-Large",
+      "venue": "NeurIPS 2023 (CCF-A)",
+      "regime": "Zero-Shot Open-Vocab",
+      "mAP": 13.23,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Visual query baseline"
+    },
+    {
+      "year": 2024,
+      "method": "GroundingDINO-Base",
+      "venue": "ECCV 2024 (Vision Top)",
+      "regime": "Zero-Shot Open-Vocab",
+      "mAP": 13.89,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Text detector baseline"
+    },
+    {
+      "year": 2024,
+      "method": "CD-ViTO",
+      "venue": "ECCV 2024 (Vision Top)",
+      "regime": "Gradient Fine-Tuned (ViT-L/14)",
+      "mAP": 29.62,
+      "AP50": "",
+      "AP75": "",
+      "notes": "Published Table 1 avg 29.6 (exact 6-dom mean 29.62)"
+    },
+    {
+      "year": 2026,
+      "method": "PriMP",
+      "venue": "Knowledge-Based Systems 2026 (Q1 Top)",
+      "regime": "Training-Free (2-BB)",
+      "mAP": 14.09,
+      "AP50": "",
+      "AP75": "",
+      "notes": "GroundingDINO-B + DINOv2-L; ECE=0.1749"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (2-BB, Ours)",
+      "venue": "Ours (Controlled 2-BB)",
+      "regime": "Training-Free (Same 2-BB as PriMP)",
+      "mAP": 35.65,
+      "AP50": "",
+      "AP75": "",
+      "notes": "2.53x PriMP; +6.03 vs fine-tuned CD-ViTO; 6/0/0"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (Legacy, Ours)",
+      "venue": "Ours (Pre-2024 3-BB)",
+      "regime": "Training-Free (0 VLM)",
+      "mAP": 32.71,
+      "AP50": "",
+      "AP75": "",
+      "notes": "2.32x PriMP; 6/0/0; p=0.03125"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL-Lite (300M, Ours)",
+      "venue": "Ours (Lightweight 1.7 GB)",
+      "regime": "Training-Free (0 VLM, 23x smaller)",
+      "mAP": 43.55,
+      "AP50": 67.33,
+      "AP75": 44.47,
+      "notes": "Statistically indistinguishable from 7B (p=0.219)"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (Vision-Only, Ours)",
+      "venue": "Ours (Pure Vision)",
+      "regime": "Training-Free (0 VLM)",
+      "mAP": 43.94,
+      "AP50": 67.8,
+      "AP75": 45.05,
+      "notes": "+14.32 vs CD-ViTO; 6/0/0; ECE=0.0391"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (8B, Ours)",
+      "venue": "Ours (Primary Single-GPU 23 GB)",
+      "regime": "Training-Free (+VS-U-Judge)",
+      "mAP": 44.03,
+      "AP50": 67.94,
+      "AP75": 45.17,
+      "notes": "+14.41 vs CD-ViTO; vs 32B p=0.250; prunes 26.5% imgs"
+    },
+    {
+      "year": 2026,
+      "method": "AdaProto-ICL (32B, Ours)",
+      "venue": "Ours (Full + Qwen3-VL-32B)",
+      "regime": "Training-Free (+VS-U-Judge)",
+      "mAP": 44.12,
+      "AP50": 68.09,
+      "AP75": 45.25,
+      "notes": "3.13x PriMP; +14.50 vs CD-ViTO; 0 negative transfer"
+    }
+  ],
+  "table3_cdfsod_multishot_3seed": [
+    {
+      "shot": "1-shot",
+      "CD_ViTO_FT": 17.8,
+      "Ours_2BB_mean": 24.32,
+      "Ours_2BB_std": 2.58,
+      "Ours_Legacy_mean": 24.34,
+      "Ours_Legacy_std": 3.03,
+      "Ours_PromptFree_Proposals_mean": 21.99,
+      "Ours_PromptFree_Proposals_std": 2.12,
+      "Ours_Vision_w_PU_mean": 28.86,
+      "Ours_Vision_w_PU_std": 3.43,
+      "Ours_Vision_wo_PU_mean": 29.31,
+      "Ours_Vision_wo_PU_std": 3.54,
+      "PU_net_gain": -0.45
+    },
+    {
+      "shot": "5-shot",
+      "CD_ViTO_FT": 26.2,
+      "Ours_2BB_mean": 34.59,
+      "Ours_2BB_std": 1.24,
+      "Ours_Legacy_mean": 35.16,
+      "Ours_Legacy_std": 1.38,
+      "Ours_PromptFree_Proposals_mean": 35.79,
+      "Ours_PromptFree_Proposals_std": 1.82,
+      "Ours_Vision_w_PU_mean": 41.52,
+      "Ours_Vision_w_PU_std": 0.91,
+      "Ours_Vision_wo_PU_mean": 41.21,
+      "Ours_Vision_wo_PU_std": 1.05,
+      "PU_net_gain": 0.31
+    },
+    {
+      "shot": "10-shot",
+      "CD_ViTO_FT": 29.6,
+      "Ours_2BB_mean": 36.16,
+      "Ours_2BB_std": 0.98,
+      "Ours_Legacy_mean": 36.77,
+      "Ours_Legacy_std": 1.12,
+      "Ours_PromptFree_Proposals_mean": 38.28,
+      "Ours_PromptFree_Proposals_std": 0.42,
+      "Ours_Vision_w_PU_mean": 43.5,
+      "Ours_Vision_w_PU_std": 0.27,
+      "Ours_Vision_wo_PU_mean": 43.07,
+      "Ours_Vision_wo_PU_std": 0.23,
+      "PU_net_gain": 0.43
+    }
+  ],
+  "table4_component_ablation": [
+    {
+      "variant": "Base 9-Stream (No Rescue, No S-BMA)",
+      "mAP": 34.07,
+      "AP50": 56.28,
+      "AP75": 34.53,
+      "mean_domain_AP75_over_AP50": 0.573,
+      "delta_mAP_vs_full_vision": -2.81,
+      "full_vs_variant_WTL": "16/2/2",
+      "wilcoxon_p": 7.62939e-05
+    },
+    {
+      "variant": "+Dense-Proto & Crop-Zoom (No Snap, No S-BMA)",
+      "mAP": 34.95,
+      "AP50": 58.57,
+      "AP75": 35.05,
+      "mean_domain_AP75_over_AP50": 0.5632,
+      "delta_mAP_vs_full_vision": -1.93,
+      "full_vs_variant_WTL": "16/2/2",
+      "wilcoxon_p": 0.000106812
+    },
+    {
+      "variant": "w/o S-BMA (No Box Margin Alignment)",
+      "mAP": 35.43,
+      "AP50": 60.01,
+      "AP75": 35.12,
+      "mean_domain_AP75_over_AP50": 0.5641,
+      "delta_mAP_vs_full_vision": -1.45,
+      "full_vs_variant_WTL": "14/5/1",
+      "wilcoxon_p": 0.000610352
+    },
+    {
+      "variant": "w/o PU-LOO-Gate (Uniform Stream Fusion)",
+      "mAP": 35.63,
+      "AP50": 58.12,
+      "AP75": 36.77,
+      "mean_domain_AP75_over_AP50": 0.5966,
+      "delta_mAP_vs_full_vision": -1.25,
+      "full_vs_variant_WTL": "13/0/7",
+      "wilcoxon_p": 0.0758514
+    },
+    {
+      "variant": "w/o Foreground Mask Purification",
+      "mAP": 36.11,
+      "AP50": 59.5,
+      "AP75": 36.69,
+      "mean_domain_AP75_over_AP50": 0.5927,
+      "delta_mAP_vs_full_vision": -0.77,
+      "full_vs_variant_WTL": "15/0/5",
+      "wilcoxon_p": 0.0153122
+    },
+    {
+      "variant": "Post-Fusion S-BMA Only",
+      "mAP": 36.29,
+      "AP50": 60.24,
+      "AP75": 36.68,
+      "mean_domain_AP75_over_AP50": 0.5851,
+      "delta_mAP_vs_full_vision": -0.59,
+      "full_vs_variant_WTL": "13/5/2",
+      "wilcoxon_p": 0.00836182
+    },
+    {
+      "variant": "w/o Dual-LDA (Cosine Prototype Only)",
+      "mAP": 36.42,
+      "AP50": 59.58,
+      "AP75": 36.62,
+      "mean_domain_AP75_over_AP50": 0.5964,
+      "delta_mAP_vs_full_vision": -0.46,
+      "full_vs_variant_WTL": "10/3/7",
+      "wilcoxon_p": 0.263321
+    },
+    {
+      "variant": "Full AdaProto-ICL (Vision-Only)",
+      "mAP": 36.88,
+      "AP50": 60.65,
+      "AP75": 37.26,
+      "mean_domain_AP75_over_AP50": 0.592,
+      "delta_mAP_vs_full_vision": 0.0,
+      "full_vs_variant_WTL": "—",
+      "wilcoxon_p": ""
+    },
+    {
+      "variant": "w/o PU Mask (LOO-Gate Only Disabled)",
+      "mAP": 37.09,
+      "AP50": 60.74,
+      "AP75": 37.85,
+      "mean_domain_AP75_over_AP50": 0.5979,
+      "delta_mAP_vs_full_vision": 0.21,
+      "full_vs_variant_WTL": "7/3/10",
+      "wilcoxon_p": 0.120209
+    },
+    {
+      "variant": "w/o PU Mask (All PU Filtering Disabled)",
+      "mAP": 37.13,
+      "AP50": 60.64,
+      "AP75": 37.89,
+      "mean_domain_AP75_over_AP50": 0.6016,
+      "delta_mAP_vs_full_vision": 0.25,
+      "full_vs_variant_WTL": "11/0/9",
+      "wilcoxon_p": 0.430433
+    }
+  ],
+  "table5_cross_scale_summary": [
+    {
+      "axis": "Encoder",
+      "variant": "DINOv3-ViT-L (300M, Pure 9-Stream, 1.7 GB)",
+      "rf20vl_mAP": 33.85,
+      "cdfsod_mAP": 42.99,
+      "notes": "23x smaller encoder, 0 VLM"
+    },
+    {
+      "axis": "Encoder",
+      "variant": "DINOv3-ViT-L (300M, +Own Rescue, No SAHI, 1.7 GB)",
+      "rf20vl_mAP": 35.21,
+      "cdfsod_mAP": 43.55,
+      "notes": "CD-FSOD vs 7B p=0.219; beats 7B on ArTaxOr & NEU-DET"
+    },
+    {
+      "axis": "Encoder",
+      "variant": "DINOv3-ViT-7B (7B, Full Vision-Only)",
+      "rf20vl_mAP": 36.88,
+      "cdfsod_mAP": 43.94,
+      "notes": "Full pure-vision backbone, 0 VLM"
+    },
+    {
+      "axis": "VLM Judge",
+      "variant": "Vision-Only (0 VLM)",
+      "rf20vl_mAP": 36.88,
+      "cdfsod_mAP": 43.94,
+      "notes": "0 VLM crops"
+    },
+    {
+      "axis": "VLM Judge",
+      "variant": "Qwen3-VL-8B (Uniform K=16, Single-GPU 23 GB)",
+      "rf20vl_mAP": 38.79,
+      "cdfsod_mAP": 44.03,
+      "notes": "4x smaller VLM; RF20-VL excl. water-meter p=0.00214"
+    },
+    {
+      "axis": "VLM Judge",
+      "variant": "Qwen3-VL-32B (Uniform K=16, 2x A100)",
+      "rf20vl_mAP": 38.62,
+      "cdfsod_mAP": 44.12,
+      "notes": "RF20-VL vs 8B p=0.404; CD-FSOD vs 8B p=0.250"
+    }
+  ],
+  "table5_ujudge_pareto": [
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 0,
+      "total_vlm_crops": 0,
+      "mAP": 36.88,
+      "AP50": 60.65,
+      "AP75": 37.26
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 1,
+      "total_vlm_crops": 3304,
+      "mAP": 37.19,
+      "AP50": 61.2,
+      "AP75": 37.56
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 2,
+      "total_vlm_crops": 6583,
+      "mAP": 37.62,
+      "AP50": 61.98,
+      "AP75": 38.02
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 4,
+      "total_vlm_crops": 12993,
+      "mAP": 38.03,
+      "AP50": 62.81,
+      "AP75": 38.46
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 8,
+      "total_vlm_crops": 25503,
+      "mAP": 38.51,
+      "AP50": 63.65,
+      "AP75": 38.98
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 12,
+      "total_vlm_crops": 37707,
+      "mAP": 38.67,
+      "AP50": 63.89,
+      "AP75": 39.15
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 16,
+      "total_vlm_crops": 49597,
+      "mAP": 38.79,
+      "AP50": 64.14,
+      "AP75": 39.25
+    },
+    {
+      "vlm_model": "Qwen3-VL-8B (Single-GPU 23 GB)",
+      "max_boxes_per_img": 32,
+      "total_vlm_crops": 50717,
+      "mAP": 38.8,
+      "AP50": 64.14,
+      "AP75": 39.26
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 0,
+      "total_vlm_crops": 0,
+      "mAP": 36.88,
+      "AP50": 60.65,
+      "AP75": 37.26
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 1,
+      "total_vlm_crops": 2791,
+      "mAP": 37.24,
+      "AP50": 61.31,
+      "AP75": 37.71
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 2,
+      "total_vlm_crops": 5556,
+      "mAP": 37.4,
+      "AP50": 61.69,
+      "AP75": 37.81
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 4,
+      "total_vlm_crops": 10942,
+      "mAP": 37.89,
+      "AP50": 62.53,
+      "AP75": 38.35
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 8,
+      "total_vlm_crops": 21439,
+      "mAP": 38.35,
+      "AP50": 63.38,
+      "AP75": 38.85
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 12,
+      "total_vlm_crops": 31666,
+      "mAP": 38.54,
+      "AP50": 63.75,
+      "AP75": 38.99
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 16,
+      "total_vlm_crops": 41571,
+      "mAP": 38.62,
+      "AP50": 63.89,
+      "AP75": 39.1
+    },
+    {
+      "vlm_model": "Qwen3-VL-32B (2x A100)",
+      "max_boxes_per_img": 32,
+      "total_vlm_crops": 42691,
+      "mAP": 38.63,
+      "AP50": 63.92,
+      "AP75": 39.11
+    }
+  ],
+  "mechanism_summaries": {
+    "pu_loo_gate_26domains": {
+      "n_domains": 26,
+      "n_branch_domain_pairs": 295,
+      "global_spearman_rho": 0.8677,
+      "global_spearman_p": 6.211e-91,
+      "mean_within_domain_spearman_rho": 0.8637,
+      "top3_contains_oracle_rate": 1.0,
+      "n_fused_beats_oracle_solo": 22,
+      "mean_fused_minus_oracle_solo": 2.075
+    },
+    "sbma_cliff_closure": {
+      "no_bma": {
+        "mAP": 35.427,
+        "AP50": 60.008,
+        "AP75": 35.118,
+        "AP75_over_AP50": 0.5641,
+        "cliff_AP50_minus_AP75": 24.89
+      },
+      "post_only": {
+        "mAP": 36.288,
+        "AP50": 60.239,
+        "AP75": 36.684,
+        "AP75_over_AP50": 0.5851,
+        "cliff_AP50_minus_AP75": 23.554
+      },
+      "per_branch": {
+        "mAP": 36.88,
+        "AP50": 60.646,
+        "AP75": 37.262,
+        "AP75_over_AP50": 0.592,
+        "cliff_AP50_minus_AP75": 23.384
+      },
+      "dual_bma": {
+        "mAP": 36.88,
+        "AP50": 60.646,
+        "AP75": 37.262,
+        "AP75_over_AP50": 0.592,
+        "cliff_AP50_minus_AP75": 23.384
+      }
+    },
+    "calibration_ece": [
+      {
+        "benchmark": "Roboflow-20VL (20 doms)",
+        "method": "Uncalibrated Text Detector",
+        "ECE": 0.0358,
+        "Brier": 0.0959,
+        "Precision_at_0.5": 0.6771,
+        "FP_rate_at_0.5": 0.3229,
+        "N_det_above_0.5": 3499
+      },
+      {
+        "benchmark": "Roboflow-20VL (20 doms)",
+        "method": "Uncalibrated Visual Detector",
+        "ECE": 0.176,
+        "Brier": 0.1221,
+        "Precision_at_0.5": 0.3077,
+        "FP_rate_at_0.5": 0.6923,
+        "N_det_above_0.5": 36797
+      },
+      {
+        "benchmark": "Roboflow-20VL (20 doms)",
+        "method": "PriMP (KBS 2026)",
+        "ECE": 0.1288,
+        "Brier": 0.1088,
+        "Precision_at_0.5": 0.4749,
+        "FP_rate_at_0.5": 0.5251,
+        "N_det_above_0.5": 14188
+      },
+      {
+        "benchmark": "Roboflow-20VL (20 doms)",
+        "method": "AdaProto-ICL (Vision-Only, Calibrated)",
+        "ECE": 0.0392,
+        "Brier": 0.0409,
+        "Precision_at_0.5": 0.5957,
+        "FP_rate_at_0.5": 0.4043,
+        "N_det_above_0.5": 35123
+      },
+      {
+        "benchmark": "CD-FSOD (6 doms)",
+        "method": "Uncalibrated Text Detector",
+        "ECE": 0.0969,
+        "Brier": 0.024,
+        "Precision_at_0.5": 0.5948,
+        "FP_rate_at_0.5": 0.4052,
+        "N_det_above_0.5": 4344
+      },
+      {
+        "benchmark": "CD-FSOD (6 doms)",
+        "method": "Uncalibrated Visual Detector",
+        "ECE": 0.132,
+        "Brier": 0.0662,
+        "Precision_at_0.5": 0.3805,
+        "FP_rate_at_0.5": 0.6195,
+        "N_det_above_0.5": 20995
+      },
+      {
+        "benchmark": "CD-FSOD (6 doms)",
+        "method": "PriMP (KBS 2026)",
+        "ECE": 0.1749,
+        "Brier": 0.0485,
+        "Precision_at_0.5": 0.2412,
+        "FP_rate_at_0.5": 0.7588,
+        "N_det_above_0.5": 18019
+      },
+      {
+        "benchmark": "CD-FSOD (6 doms)",
+        "method": "AdaProto-ICL (Vision-Only, Calibrated)",
+        "ECE": 0.0391,
+        "Brier": 0.0186,
+        "Precision_at_0.5": 0.4182,
+        "FP_rate_at_0.5": 0.5818,
+        "N_det_above_0.5": 35774
+      }
+    ],
+    "rf20vl_excl_water_meter_19dom": {
+      "32b": {
+        "n": 19,
+        "mean_A": 38.568,
+        "mean_B": 38.198,
+        "mean_delta": 0.37,
+        "median_delta": 0.018,
+        "bootstrap_95ci": [
+          0.127,
+          0.635
+        ],
+        "wins_ties_losses": [
+          10,
+          5,
+          4
+        ],
+        "wilcoxon_stat": 16.0,
+        "wilcoxon_p_two_sided": 0.0202637,
+        "wilcoxon_p_greater": 0.0101318
+      },
+      "8b": {
+        "n": 19,
+        "mean_A": 38.581,
+        "mean_B": 38.198,
+        "mean_delta": 0.384,
+        "median_delta": 0.34,
+        "bootstrap_95ci": [
+          0.184,
+          0.592
+        ],
+        "wins_ties_losses": [
+          12,
+          3,
+          4
+        ],
+        "wilcoxon_stat": 12.0,
+        "wilcoxon_p_two_sided": 0.00213623,
+        "wilcoxon_p_greater": 0.00106812
+      }
+    },
+    "strict_2bb_vs_primp": {
+      "rf20vl": {
+        "n": 20,
+        "mean_A": 23.877,
+        "mean_B": 12.776,
+        "mean_delta": 11.1,
+        "median_delta": 9.611,
+        "bootstrap_95ci": [
+          6.907,
+          16.16
+        ],
+        "wins_ties_losses": [
+          19,
+          0,
+          1
+        ],
+        "wilcoxon_stat": 2.0,
+        "wilcoxon_p_two_sided": 5.72205e-06,
+        "wilcoxon_p_greater": 2.86102e-06
+      },
+      "cdfsod": {
+        "n": 6,
+        "mean_A": 35.647,
+        "mean_B": 14.095,
+        "mean_delta": 21.552,
+        "median_delta": 13.559,
+        "bootstrap_95ci": [
+          8.367,
+          42.782
+        ],
+        "wins_ties_losses": [
+          6,
+          0,
+          0
+        ],
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p_two_sided": 0.03125,
+        "wilcoxon_p_greater": 0.015625
+      }
+    }
+  },
+  "key_statistical_tests": {
+    "rf20vl": {
+      "Legacy_vs_PriMP": {
+        "n": 20,
+        "mean_A": 24.808,
+        "mean_B": 12.776,
+        "mean_delta": 12.032,
+        "median_delta": 13.059,
+        "bootstrap_95ci": [
+          7.747,
+          16.654
+        ],
+        "wins_ties_losses": [
+          18,
+          0,
+          2
+        ],
+        "wilcoxon_stat": 4.0,
+        "wilcoxon_p_two_sided": 1.33514e-05,
+        "wilcoxon_p_greater": 6.67572e-06
+      },
+      "VisionOnly_vs_Base9": {
+        "n": 20,
+        "mean_A": 36.88,
+        "mean_B": 34.07,
+        "mean_delta": 2.811,
+        "median_delta": 2.025,
+        "bootstrap_95ci": [
+          1.553,
+          4.448
+        ],
+        "wins_ties_losses": [
+          16,
+          2,
+          2
+        ],
+        "wilcoxon_stat": 5.0,
+        "wilcoxon_p_two_sided": 7.62939e-05,
+        "wilcoxon_p_greater": 3.8147e-05
+      },
+      "VisionOnly_vs_NoSBMA": {
+        "n": 20,
+        "mean_A": 36.88,
+        "mean_B": 35.427,
+        "mean_delta": 1.453,
+        "median_delta": 0.924,
+        "bootstrap_95ci": [
+          0.729,
+          2.259
+        ],
+        "wins_ties_losses": [
+          14,
+          5,
+          1
+        ],
+        "wilcoxon_stat": 5.0,
+        "wilcoxon_p_two_sided": 0.000610352,
+        "wilcoxon_p_greater": 0.000305176
+      },
+      "VisionOnly_vs_NoMaskPurify": {
+        "n": 20,
+        "mean_A": 36.88,
+        "mean_B": 36.108,
+        "mean_delta": 0.772,
+        "median_delta": 0.386,
+        "bootstrap_95ci": [
+          0.179,
+          1.456
+        ],
+        "wins_ties_losses": [
+          15,
+          0,
+          5
+        ],
+        "wilcoxon_stat": 41.0,
+        "wilcoxon_p_two_sided": 0.0153122,
+        "wilcoxon_p_greater": 0.0076561
+      },
+      "VisionOnly_vs_PostSBMA": {
+        "n": 20,
+        "mean_A": 36.88,
+        "mean_B": 36.288,
+        "mean_delta": 0.592,
+        "median_delta": 0.182,
+        "bootstrap_95ci": [
+          0.221,
+          0.981
+        ],
+        "wins_ties_losses": [
+          13,
+          5,
+          2
+        ],
+        "wilcoxon_stat": 15.0,
+        "wilcoxon_p_two_sided": 0.00836182,
+        "wilcoxon_p_greater": 0.00418091
+      },
+      "VisionOnly_vs_Lite300M": {
+        "n": 20,
+        "mean_A": 36.88,
+        "mean_B": 35.209,
+        "mean_delta": 1.671,
+        "median_delta": 0.719,
+        "bootstrap_95ci": [
+          0.668,
+          2.882
+        ],
+        "wins_ties_losses": [
+          17,
+          0,
+          3
+        ],
+        "wilcoxon_stat": 22.0,
+        "wilcoxon_p_two_sided": 0.00101662,
+        "wilcoxon_p_greater": 0.000508308
+      },
+      "Full8B_vs_VisionOnly": {
+        "n": 20,
+        "mean_A": 38.797,
+        "mean_B": 36.88,
+        "mean_delta": 1.916,
+        "median_delta": 0.383,
+        "bootstrap_95ci": [
+          0.236,
+          5.09
+        ],
+        "wins_ties_losses": [
+          13,
+          3,
+          4
+        ],
+        "wilcoxon_stat": 12.0,
+        "wilcoxon_p_two_sided": 0.00106812,
+        "wilcoxon_p_greater": 0.000534058
+      },
+      "Full32B_vs_VisionOnly": {
+        "n": 20,
+        "mean_A": 38.634,
+        "mean_B": 36.88,
+        "mean_delta": 1.754,
+        "median_delta": 0.143,
+        "bootstrap_95ci": [
+          0.191,
+          4.659
+        ],
+        "wins_ties_losses": [
+          11,
+          5,
+          4
+        ],
+        "wilcoxon_stat": 16.0,
+        "wilcoxon_p_two_sided": 0.0102539,
+        "wilcoxon_p_greater": 0.00512695
+      },
+      "Full32B_vs_Full8B": {
+        "n": 20,
+        "mean_A": 38.634,
+        "mean_B": 38.797,
+        "mean_delta": -0.162,
+        "median_delta": -0.01,
+        "bootstrap_95ci": [
+          -0.548,
+          0.131
+        ],
+        "wins_ties_losses": [
+          7,
+          3,
+          10
+        ],
+        "wilcoxon_stat": 58.0,
+        "wilcoxon_p_two_sided": 0.403763,
+        "wilcoxon_p_greater": 0.811089
+      }
+    },
+    "cdfsod": {
+      "Legacy_vs_PriMP": {
+        "n": 6,
+        "mean_A": 32.715,
+        "mean_B": 14.095,
+        "mean_delta": 18.62,
+        "median_delta": 14.6,
+        "bootstrap_95ci": [
+          7.437,
+          33.557
+        ],
+        "wins_ties_losses": [
+          6,
+          0,
+          0
+        ],
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p_two_sided": 0.03125,
+        "wilcoxon_p_greater": 0.015625
+      },
+      "VisionOnly_vs_Lite300M": {
+        "n": 6,
+        "mean_A": 43.937,
+        "mean_B": 43.553,
+        "mean_delta": 0.384,
+        "median_delta": 0.254,
+        "bootstrap_95ci": [
+          -0.02,
+          0.83
+        ],
+        "wins_ties_losses": [
+          4,
+          0,
+          2
+        ],
+        "wilcoxon_stat": 4.0,
+        "wilcoxon_p_two_sided": 0.21875,
+        "wilcoxon_p_greater": 0.109375
+      },
+      "VisionOnly_vs_CDViTO": {
+        "n": 6,
+        "mean_A": 43.937,
+        "mean_B": 29.617,
+        "mean_delta": 14.321,
+        "median_delta": 16.63,
+        "bootstrap_95ci": [
+          7.495,
+          20.688
+        ],
+        "wins_ties_losses": [
+          6,
+          0,
+          0
+        ],
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p_two_sided": 0.03125,
+        "wilcoxon_p_greater": 0.015625
+      },
+      "Full8B_vs_CDViTO": {
+        "n": 6,
+        "mean_A": 44.026,
+        "mean_B": 29.617,
+        "mean_delta": 14.409,
+        "median_delta": 16.814,
+        "bootstrap_95ci": [
+          7.583,
+          20.739
+        ],
+        "wins_ties_losses": [
+          6,
+          0,
+          0
+        ],
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p_two_sided": 0.03125,
+        "wilcoxon_p_greater": 0.015625
+      },
+      "Full32B_vs_CDViTO": {
+        "n": 6,
+        "mean_A": 44.117,
+        "mean_B": 29.617,
+        "mean_delta": 14.5,
+        "median_delta": 16.785,
+        "bootstrap_95ci": [
+          7.76,
+          20.751
+        ],
+        "wins_ties_losses": [
+          6,
+          0,
+          0
+        ],
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p_two_sided": 0.03125,
+        "wilcoxon_p_greater": 0.015625
+      },
+      "Full32B_vs_Full8B": {
+        "n": 6,
+        "mean_A": 44.117,
+        "mean_B": 44.026,
+        "mean_delta": 0.091,
+        "median_delta": 0.061,
+        "bootstrap_95ci": [
+          0.001,
+          0.191
+        ],
+        "wins_ties_losses": [
+          3,
+          2,
+          1
+        ],
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p_two_sided": 0.25,
+        "wilcoxon_p_greater": 0.125
+      }
+    }
+  }
+}

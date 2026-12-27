@@ -1,0 +1,4 @@
+shot,CD_ViTO_FT,Ours_2BB_mean,Ours_2BB_std,Ours_Legacy_mean,Ours_Legacy_std,Ours_PromptFree_Proposals_mean,Ours_PromptFree_Proposals_std,Ours_Vision_w_PU_mean,Ours_Vision_w_PU_std,Ours_Vision_wo_PU_mean,Ours_Vision_wo_PU_std,PU_net_gain
+1-shot,17.8,24.32,2.58,24.34,3.03,21.99,2.12,28.86,3.43,29.31,3.54,-0.45
+5-shot,26.2,34.59,1.24,35.16,1.38,35.79,1.82,41.52,0.91,41.21,1.05,0.31
+10-shot,29.6,36.16,0.98,36.77,1.12,38.28,0.42,43.5,0.27,43.07,0.23,0.43

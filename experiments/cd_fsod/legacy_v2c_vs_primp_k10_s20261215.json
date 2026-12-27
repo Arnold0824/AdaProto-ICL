@@ -1,0 +1,63 @@
+{
+  "benchmark": "cd_fsod",
+  "shot": 10,
+  "seed": 20261215,
+  "protocol": "strict_zero_gradient_same_legacy_backbones",
+  "backbones": {
+    "text_detector": "IDEA-Research/grounding-dino-base",
+    "visual_engine": "google/owlv2-large-patch14-ensemble",
+    "prototype_encoder": "facebook/dinov2-large"
+  },
+  "domains": {
+    "NEU-DET": {
+      "grounding_dino_base": 1.42,
+      "owlv2_large": 4.64,
+      "primp_kbs2026": 1.95,
+      "adaproto_legacy_v2c": 7.88
+    },
+    "UODD": {
+      "grounding_dino_base": 3.36,
+      "owlv2_large": 7.81,
+      "primp_kbs2026": 3.56,
+      "adaproto_legacy_v2c": 21.77
+    },
+    "DeepFish": {
+      "grounding_dino_base": 35.48,
+      "owlv2_large": 27.34,
+      "primp_kbs2026": 35.56,
+      "adaproto_legacy_v2c": 37.61
+    },
+    "Clipart1k": {
+      "grounding_dino_base": 38.82,
+      "owlv2_large": 19.63,
+      "primp_kbs2026": 39.17,
+      "adaproto_legacy_v2c": 50.16
+    },
+    "ArTaxOr": {
+      "grounding_dino_base": 0.93,
+      "owlv2_large": 12.56,
+      "primp_kbs2026": 0.77,
+      "adaproto_legacy_v2c": 54.04
+    },
+    "DIOR": {
+      "grounding_dino_base": 3.35,
+      "owlv2_large": 7.38,
+      "primp_kbs2026": 3.56,
+      "adaproto_legacy_v2c": 24.83,
+      "adaproto_legacy_v2c_ap50": 37.51,
+      "adaproto_legacy_v2c_ap75": 26.91,
+      "weights": {
+        "T": 0.01,
+        "V": 0.01,
+        "P_tv": 0.17,
+        "P_obj": 0.82
+      }
+    }
+  },
+  "mean_6_domains": {
+    "grounding_dino_base": 13.89,
+    "owlv2_large": 13.23,
+    "primp_kbs2026": 14.10,
+    "adaproto_legacy_v2c": 32.72
+  }
+}

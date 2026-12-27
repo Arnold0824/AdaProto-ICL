@@ -1,0 +1,18 @@
+year,method,venue,regime,mAP,AP50,AP75,notes
+2023,OWLv2-Large,NeurIPS 2023 (CCF-A),Zero-Shot Open-Vocab,10.87,,,Visual query baseline
+2025,LLMDet-Large,CVPR 2025 (CCF-A),Zero-Shot Open-Vocab,12.7,,,Text detector baseline
+2026,PriMP,Knowledge-Based Systems 2026 (Q1 Top),Training-Free (2-BB),12.78,,,LLMDet-L + DINOv2-L; ECE=0.1288
+2026,Qwen3-VL-32B (Inst.),CVPR 2026 RF20-VL Official Baseline,Training-Free (VLM),13.88,,,Official EvalAI leaderboard
+2026,DetPO (Qwen3-30B),CVPR 2026 RF20-VL Official Baseline,Training-Free (Prompt Opt.),21.64,,,Iterative text-prompt optimization
+2026,HUST-OROP (#6),CVPR 2026 RF20-VL Leaderboard,In-Context Prompting,23.11,,,Official EvalAI leaderboard
+2026,DetPO (Gemini-3),CVPR 2026 RF20-VL Official Baseline,Training-Free (Prompt Opt.),26.25,,,Official EvalAI leaderboard
+2026,Tahakom_Team (#4),CVPR 2026 RF20-VL Leaderboard,In-Context Prompting,29.79,,,Official EvalAI leaderboard
+2026,xmu-mac-automl (#3),CVPR 2026 RF20-VL Leaderboard,In-Context Prompting,30.51,,,Official EvalAI leaderboard
+2026,MR_UCAS (#2),CVPR 2026 RF20-VL Leaderboard,In-Context Prompting,35.67,,,Official EvalAI leaderboard
+2026,lababa (#1),CVPR 2026 RF20-VL Leaderboard,In-Context Prompting,36.15,,,Prior #1 public SOTA
+2026,"AdaProto-ICL (2-BB, Ours)",Ours (Controlled 2-BB),Training-Free (Same 2-BB as PriMP),23.88,,,1.87x PriMP; W/T/L=19/0/1; p=5.72e-6
+2026,"AdaProto-ICL (Legacy, Ours)",Ours (Pre-2024 3-BB),Training-Free (0 VLM),24.81,,,1.94x PriMP; W/T/L=18/0/2; p=1.34e-5
+2026,"AdaProto-ICL-Lite (300M, Ours)",Ours (Lightweight 1.7 GB),"Training-Free (0 VLM, 23x smaller)",35.21,57.99,35.48,DINOv3-ViT-L (300M) without 2x2 SAHI
+2026,"AdaProto-ICL (Vision-Only, Ours)",Ours (Pure Vision),Training-Free (0 VLM),36.88,60.65,37.26,Beats #1 lababa (+0.73) with 0 VLM; ECE=0.0392
+2026,"AdaProto-ICL (32B, Uniform K=16, Ours)",Ours (Full + Qwen3-VL-32B),Training-Free (+VS-U-Judge),38.62,63.89,39.1,K<=32: 38.63; excl. water-meter 19-dom p=0.0203
+2026,"AdaProto-ICL (8B, Uniform K=16, Ours)",Ours (Primary Single-GPU 23 GB),Training-Free (+VS-U-Judge),38.79,64.14,39.25,Primary; +2.64 vs #1; K<=32: 38.80; excl. water-meter p=0.00214

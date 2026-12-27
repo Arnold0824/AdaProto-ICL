@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaproto-icl"
+version = "1.0.0"
+description = "AdaProto-ICL: Training-Free Domain-Adaptive Visual-Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "Pillow>=10.0",
+    "pycocotools>=2.0.7",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "transformers>=4.51",
+    "huggingface_hub>=0.26",
+    "pyarrow>=15.0",
+]
+figures = [
+    "matplotlib>=3.8",
+    "pypdf>=4.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

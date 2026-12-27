@@ -1,0 +1,180 @@
+{
+  "pareto_topk": {
+    "0": {
+      "mAP": 36.8803,
+      "AP50": 60.6456,
+      "AP75": 37.2617,
+      "total_active_crops": 0
+    },
+    "1": {
+      "mAP": 37.2395,
+      "AP50": 61.306,
+      "AP75": 37.7149,
+      "total_active_crops": 2791
+    },
+    "2": {
+      "mAP": 37.3994,
+      "AP50": 61.6904,
+      "AP75": 37.8139,
+      "total_active_crops": 5556
+    },
+    "4": {
+      "mAP": 37.8899,
+      "AP50": 62.532,
+      "AP75": 38.3517,
+      "total_active_crops": 10942
+    },
+    "8": {
+      "mAP": 38.3495,
+      "AP50": 63.3836,
+      "AP75": 38.8497,
+      "total_active_crops": 21439
+    },
+    "12": {
+      "mAP": 38.5373,
+      "AP50": 63.7517,
+      "AP75": 38.9872,
+      "total_active_crops": 31666
+    },
+    "16": {
+      "mAP": 38.6236,
+      "AP50": 63.8941,
+      "AP75": 39.1042,
+      "total_active_crops": 41571
+    },
+    "32": {
+      "mAP": 38.6342,
+      "AP50": 63.919,
+      "AP75": 39.1125,
+      "total_active_crops": 42691
+    }
+  },
+  "regime_ablation": {
+    "f39c_no_vlm": 36.8803,
+    "ujudge_calib_only_no_override": 37.8057,
+    "ujudge_full_4regime_no_vs_guard": 38.6268,
+    "ujudge_full_4regime_plus_vs_guard": 38.6342,
+    "ujudge_uniform_max16_plus_vs_guard": 38.6236
+  },
+  "by_vlm": {
+    "qwen3_vl_32b": {
+      "pareto_topk": {
+        "0": {
+          "mAP": 36.8803,
+          "AP50": 60.6456,
+          "AP75": 37.2617,
+          "total_active_crops": 0
+        },
+        "1": {
+          "mAP": 37.2395,
+          "AP50": 61.306,
+          "AP75": 37.7149,
+          "total_active_crops": 2791
+        },
+        "2": {
+          "mAP": 37.3994,
+          "AP50": 61.6904,
+          "AP75": 37.8139,
+          "total_active_crops": 5556
+        },
+        "4": {
+          "mAP": 37.8899,
+          "AP50": 62.532,
+          "AP75": 38.3517,
+          "total_active_crops": 10942
+        },
+        "8": {
+          "mAP": 38.3495,
+          "AP50": 63.3836,
+          "AP75": 38.8497,
+          "total_active_crops": 21439
+        },
+        "12": {
+          "mAP": 38.5373,
+          "AP50": 63.7517,
+          "AP75": 38.9872,
+          "total_active_crops": 31666
+        },
+        "16": {
+          "mAP": 38.6236,
+          "AP50": 63.8941,
+          "AP75": 39.1042,
+          "total_active_crops": 41571
+        },
+        "32": {
+          "mAP": 38.6342,
+          "AP50": 63.919,
+          "AP75": 39.1125,
+          "total_active_crops": 42691
+        }
+      },
+      "regime_ablation": {
+        "f39c_no_vlm": 36.8803,
+        "ujudge_calib_only_no_override": 37.8057,
+        "ujudge_full_4regime_no_vs_guard": 38.6268,
+        "ujudge_full_4regime_plus_vs_guard": 38.6342,
+        "ujudge_uniform_max16_plus_vs_guard": 38.6236
+      }
+    },
+    "qwen3_vl_8b": {
+      "pareto_topk": {
+        "0": {
+          "mAP": 36.8803,
+          "AP50": 60.6456,
+          "AP75": 37.2617,
+          "total_active_crops": 0
+        },
+        "1": {
+          "mAP": 37.1939,
+          "AP50": 61.2009,
+          "AP75": 37.5647,
+          "total_active_crops": 3304
+        },
+        "2": {
+          "mAP": 37.6153,
+          "AP50": 61.9765,
+          "AP75": 38.0187,
+          "total_active_crops": 6583
+        },
+        "4": {
+          "mAP": 38.0271,
+          "AP50": 62.8142,
+          "AP75": 38.4573,
+          "total_active_crops": 12993
+        },
+        "8": {
+          "mAP": 38.5086,
+          "AP50": 63.6511,
+          "AP75": 38.9751,
+          "total_active_crops": 25503
+        },
+        "12": {
+          "mAP": 38.6736,
+          "AP50": 63.8925,
+          "AP75": 39.1537,
+          "total_active_crops": 37707
+        },
+        "16": {
+          "mAP": 38.7901,
+          "AP50": 64.1376,
+          "AP75": 39.2531,
+          "total_active_crops": 49597
+        },
+        "32": {
+          "mAP": 38.7965,
+          "AP50": 64.141,
+          "AP75": 39.2641,
+          "total_active_crops": 50717
+        }
+      },
+      "regime_ablation": {
+        "f39c_no_vlm": 36.8803,
+        "ujudge_calib_only_no_override": 37.9903,
+        "ujudge_full_4regime_no_vs_guard": 38.7901,
+        "ujudge_full_4regime_plus_vs_guard": 38.7965,
+        "ujudge_uniform_max16_plus_vs_guard": 38.7901
+      }
+    }
+  },
+  "elapsed_s": 859.3
+}
