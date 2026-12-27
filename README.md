@@ -8,6 +8,10 @@
 [![Training-Free](https://img.shields.io/badge/Gradients-Strictly%200--Grad-005446.svg)](#method-architecture)
 [![Weights & Caches](https://img.shields.io/badge/Weights%20%26%20Caches-Release%20Upon%20Acceptance-lightgrey.svg)](#pretrained-weights--release-artifacts)
 
+*Runlin Li\*, Mingxu Yin, Rui Liu, Qin Peng, Qiang Wen, Xiaofang Wang*  
+School of Intelligent Technology, Geely University of China, Chengdu, China  
+(\* Corresponding author: `lirunlin@guc.edu.cn`)
+
 <p align="center">
   <img src="assets/fig1_teaser.png" alt="AdaProto-ICL Overview and Headline Results" width="100%" />
 </p>
@@ -257,6 +261,7 @@ AdaProto-ICL/
 │   ├── pipeline.py                          # Unified end-to-end training-free pipeline
 │   └── utils.py                             # Atomic I/O, seeding, model lookup & box geometry
 ├── tests/                                   # 0-GPU zero-leakage, module & packager unit tests
+├── CITATION.cff                             # Machine-readable citation metadata
 ├── LICENSE                                  # MIT License
 ├── pyproject.toml
 └── requirements.txt
@@ -276,9 +281,9 @@ AdaProto-ICL/
 If you find AdaProto-ICL helpful in your research, please consider citing:
 
 ```bibtex
-@article{adaprotoicl2026,
+@article{li2026adaprotoicl,
   title   = {AdaProto-ICL: Training-Free Domain-Adaptive Visual--Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating},
-  author  = {AdaProto-ICL Authors},
+  author  = {Li, Runlin and Yin, Mingxu and Liu, Rui and Peng, Qin and Wen, Qiang and Wang, Xiaofang},
   journal = {Manuscript under review},
   year    = {2026}
 }

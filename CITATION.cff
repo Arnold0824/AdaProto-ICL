@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use AdaProto-ICL in your research, please cite this work."
+title: "AdaProto-ICL: Training-Free Domain-Adaptive Visual-Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Arnold0824/AdaProto-ICL"
+url: "https://github.com/Arnold0824/AdaProto-ICL"
+authors:
+  - family-names: Li
+    given-names: Runlin
+    email: lirunlin@guc.edu.cn
+    orcid: "https://orcid.org/0009-0009-3526-3728"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu, China"
+  - family-names: Yin
+    given-names: Mingxu
+    email: yinmingxu@guc.edu.cn
+    orcid: "https://orcid.org/0009-0004-0391-9773"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu, China"
+  - family-names: Liu
+    given-names: Rui
+    email: ruiliu@guc.edu.cn
+    orcid: "https://orcid.org/0009-0008-3221-5141"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu, China"
+  - family-names: Peng
+    given-names: Qin
+    email: 20250181@guc.edu.cn
+    orcid: "https://orcid.org/0009-0006-3057-1279"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu, China"
+  - family-names: Wen
+    given-names: Qiang
+    email: wenqiang@guc.edu.cn
+    orcid: "https://orcid.org/0009-0001-9610-4175"
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu, China"
+  - family-names: Wang
+    given-names: Xiaofang
+    email: wangxiaofang@guc.edu.cn
+    affiliation: "School of Intelligent Technology, Geely University of China, Chengdu, China"
+keywords:
+  - cross-domain few-shot object detection
+  - in-context object detection
+  - training-free adaptation
+  - prototype learning
+  - leave-one-out calibration
+  - vision-language models
+preferred-citation:
+  type: article
+  title: "AdaProto-ICL: Training-Free Domain-Adaptive Visual-Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating"
+  journal: "Manuscript under review"
+  year: 2026
+  authors:
+    - family-names: Li
+      given-names: Runlin
+    - family-names: Yin
+      given-names: Mingxu
+    - family-names: Liu
+      given-names: Rui
+    - family-names: Peng
+      given-names: Qin
+    - family-names: Wen
+      given-names: Qiang
+    - family-names: Wang
+      given-names: Xiaofang
