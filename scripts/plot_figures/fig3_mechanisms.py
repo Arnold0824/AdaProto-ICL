@@ -68,7 +68,7 @@ def main() -> None:
 
     ax_a.text(
         0.03, 0.965,
-        "Global \u03c1 = 0.868 (p = 6.2e-91)\nTop-3 hit: 26/26 (100%)\nBeats oracle: 22/26 (+2.08)",
+        "Stream LOO \u03c1 = 0.868 (p = 6.2e-91)\nTop-3 hit: 26/26 (100%)\nBeats oracle: 22/26 (+2.08)",
         transform=ax_a.transAxes, ha="left", va="top", fontsize=6.2, color=INK,
         bbox=dict(boxstyle="round,pad=0.25", fc=PAPER, ec=P_MID, lw=0.55, alpha=0.92),
         zorder=7,
@@ -137,14 +137,16 @@ def main() -> None:
     ax_b.bar(xs - w_bar / 2, ap50, width=w_bar, color=G_LIGHT, ec=CHARCOAL, lw=0.45, zorder=2, label="AP50")
     ax_b.bar(xs + w_bar / 2, ap75, width=w_bar, color=P_HERO, ec=PAPER, lw=0.45, zorder=3, label="AP75")
     for xi, v50, v75 in zip(xs, ap50, ap75):
-        ax_b.text(xi - w_bar / 2, v50 + 1.0, f"{v50:.1f}", ha="center", va="bottom", fontsize=6.2, color=MUTED)
-        ax_b.text(xi + w_bar / 2, v75 + 1.0, f"{v75:.1f}", ha="center", va="bottom", fontsize=6.2,
+        v50_r = int(v50 * 10.0 + 0.5) / 10.0
+        v75_r = int(v75 * 10.0 + 0.5) / 10.0
+        ax_b.text(xi - w_bar / 2 - 0.02, v50 + 1.0, f"{v50_r:.1f}", ha="center", va="bottom", fontsize=6.2, color=MUTED)
+        ax_b.text(xi + w_bar / 2 + 0.04, v75 + 1.0, f"{v75_r:.1f}", ha="center", va="bottom", fontsize=6.2,
                   fontweight="bold" if xi == 2 else "normal", color=P_DARK)
 
-    # Horizontal jump arrow on AP75 (+2.14, p=6.1e-4)
-    ax_b.annotate("", xy=(2.15, 44.5), xytext=(0.15, 44.5),
+    # Horizontal jump arrow on AP75 (+2.14, exact AP75 Wilcoxon p=1.35e-3) comfortably clear of 37.3
+    ax_b.annotate("", xy=(2.18, 47.5), xytext=(0.18, 47.5),
                   arrowprops=dict(arrowstyle="-|>,head_width=0.20,head_length=0.30", color=P_DARK, lw=1.05), zorder=5)
-    ax_b.text(1.15, 46.5, "+2.14 AP75 (p=6.1e-4)", ha="center", va="bottom",
+    ax_b.text(1.18, 49.5, "+2.14 AP75 (p=1.3e-3)", ha="center", va="bottom",
               fontsize=6.2, fontweight="bold", color=P_DARK,
               bbox=dict(boxstyle="round,pad=0.18", fc=P_WASH, ec=P_MID, lw=0.45))
 
@@ -246,7 +248,7 @@ def main() -> None:
                    fontsize=6.2, fontweight="bold" if is_ours else "normal",
                    color=P_DARK if is_ours else MUTED, clip_on=False)
 
-    ax_c2.text(104.5, 3.82, "FP (N)", ha="left", va="bottom", fontsize=6.2, fontweight="bold", color=INK, clip_on=False)
+    ax_c2.text(104.5, 3.82, "FP% (N)", ha="left", va="bottom", fontsize=6.2, fontweight="bold", color=INK, clip_on=False)
     ax_c2.set_yticks(yc2)
     ax_c2.set_yticklabels([r[0] for r in rows_c2], fontsize=6.2)
     ax_c2.set_xlim(0, 100)

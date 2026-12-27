@@ -46,7 +46,7 @@ AdaProto-ICL trains **zero model weights** (`@torch.no_grad()` throughout). All 
 | `Lite (300M)` | Lightweight Dense Encoder | `facebook/dinov3-vitl16-pretrain-lvd1689m` *(requires Meta HF access)* |
 | `Vision-Only` / Full | Large Dense Encoder | `facebook/dinov3-vit7b16-pretrain-lvd1689m` *(requires Meta HF access)* |
 | `8B` *(Primary)* | Selective VLM Judge | `Qwen/Qwen3-VL-8B-Instruct` |
-| `32B` *(Cross-Scale)* | Selective VLM Judge | `Qwen/Qwen3-VL-32B-Instruct` |
+| `32B` *(Cross-Scale / Offline Concept Induction)* | Selective VLM Judge & Support-Only Concept Induction (`run_vlm_concepts.py`) | `Qwen/Qwen3-VL-32B-Instruct` |
 
 Download and verify local shards on CPU (set `ADAPROTO_MODELS_DIR` or default `cache/models`):
 

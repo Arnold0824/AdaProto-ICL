@@ -57,16 +57,16 @@ def main() -> None:
     ax_a1.plot(x_idx, m8, color=P_HERO, lw=1.55, marker="o", ms=4.6,
                mfc=P_HERO, mec=PAPER, mew=0.45, zorder=5, label="AdaProto-ICL (8B, 1\u00d7GPU 23 GB)")
 
-    # Highlight Unified K=16 elbow
+    # Highlight Unified Kcrop=16 elbow
     ax_a1.scatter([6], [m8[6]], s=92, fc="none", ec=P_DARK, lw=1.20, zorder=6)
-    ax_a1.annotate("Unified K=16\n38.79 (+0.17 vs 32B)", xy=(6, m8[6] - 0.05), xytext=(5.25, 37.56),
+    ax_a1.annotate("Unified Kcrop=16\n38.79 (+0.17 vs 32B)", xy=(6, m8[6] - 0.05), xytext=(5.15, 37.56),
                    ha="center", va="center", fontsize=6.2, fontweight="bold", color=P_DARK,
                    bbox=dict(boxstyle="round,pad=0.25", fc=P_WASH, ec=P_HERO, lw=0.60),
                    arrowprops=dict(arrowstyle="-|>,head_width=0.18,head_length=0.28", color=P_HERO, lw=0.75),
                    zorder=7)
-    ax_a1.annotate("K=4: 38.03", xy=(3, m8[3]), xytext=(1.70, 38.30), fontsize=6.1, color=P_DARK,
+    ax_a1.annotate("Kcrop=4: 38.03", xy=(3, m8[3]), xytext=(1.60, 38.30), fontsize=6.1, color=P_DARK,
                    ha="center", arrowprops=dict(arrowstyle="-", color=P_MID, lw=0.50))
-    ax_a1.annotate("K=8: 38.51", xy=(4, m8[4]), xytext=(4.85, 39.06), fontsize=6.1, color=P_DARK,
+    ax_a1.annotate("Kcrop=8: 38.51", xy=(4, m8[4]), xytext=(4.85, 39.06), fontsize=6.1, color=P_DARK,
                    ha="center", arrowprops=dict(arrowstyle="-", color=P_MID, lw=0.50))
 
     ax_a1.legend(loc="upper left", bbox_to_anchor=(0.01, 0.99), fontsize=6.1,
@@ -109,7 +109,7 @@ def main() -> None:
     ax_a2.set_yticklabels(["0", "+0.2"], fontsize=6.1)
     ax_a2.set_xticks(x_idx)
     ax_a2.set_xticklabels([str(k) for k in ks], fontsize=6.2)
-    ax_a2.set_xlabel("Max VLM Budget per Image (K crops/img)")
+    ax_a2.set_xlabel("Max VLM Budget per Image (Kcrop crops/img)")
     ax_a2.set_ylabel("\u0394(8B\u221232B)", fontsize=6.2, labelpad=2.0)
 
     fig.text(0.010, 0.940, "(a)", fontsize=FS_PANEL, fontweight="bold", color=INK)
@@ -135,7 +135,7 @@ def main() -> None:
         (1, 6, "\u03c4vs"),
         (7, 10, "Tcal"),
         (11, 14, "gc"),
-        (15, 16, "\u03b1"),
+        (15, 16, "\u03b1ov"),
         (17, 18, "Tov"),
         (19, 21, "Acc"),
         (22, 27, "LOO"),
@@ -157,7 +157,7 @@ def main() -> None:
     ax_b1.scatter(ok_idx[1:], ys_r[ok_idx[1:]], s=14, marker="o", fc=P_HERO, ec=PAPER, lw=0.35, zorder=4)
     ax_b1.scatter(bad_idx, ys_r[bad_idx], s=30, marker="X", fc=PAPER, ec=CHARCOAL, lw=1.00, zorder=6)
 
-    ax_b1.text(0.02, 0.53, "26 configs: 38.53\u201338.65 (span 0.11)", transform=ax_b1.transAxes,
+    ax_b1.text(0.02, 0.53, "26 configs: 38.534\u201338.645 (span 0.111)", transform=ax_b1.transAxes,
                ha="left", va="center", fontsize=6.1, fontweight="bold", color=P_DARK,
                bbox=dict(boxstyle="round,pad=0.22", fc=P_WASH, ec=P_MID, lw=0.50))
     ax_b1.annotate("LOO \u2265 0.40: 37.47 (\u22121.16)\n3 doms over-triggered",

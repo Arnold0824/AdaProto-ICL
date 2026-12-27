@@ -71,7 +71,10 @@ def main() -> None:
         else:
             ax_a.scatter(ours, yi, s=22, marker="o", fc=PAPER, ec=CHARCOAL, lw=0.85, zorder=6)
 
-        dtxt = (f"{delta:+.2f}" if abs(delta) < 0.1 else f"{delta:+.1f}") + ("*" if dom == "water-meter" else "")
+        sgn = "+" if delta >= 0 else "-"
+        d_abs = abs(delta)
+        d_r1 = int(d_abs * 10.0 + 0.5000001) / 10.0
+        dtxt = (f"{delta:+.2f}" if d_abs < 0.1 else f"{sgn}{d_r1:.1f}") + ("*" if dom == "water-meter" else "")
         ax_a.text(72.0, yi, dtxt, ha="left", va="center", fontsize=6.2,
                   fontweight="bold" if delta >= 5.0 else "normal",
                   color=P_DARK if delta >= 0 else MUTED, clip_on=False)
@@ -165,25 +168,33 @@ def main() -> None:
         ("DIOR (Sparse)", pu10["DIOR"], pu5["DIOR"]),
         ("ArTaxOr", pu10["ArTaxOr"], pu5["ArTaxOr"]),
         ("NEU-DET", pu10["NEU-DET"], pu5["NEU-DET"]),
+        ("DeepFish", pu10["DeepFish"], pu5["DeepFish"]),
         ("Clipart1k", pu10["Clipart1k"], pu5["Clipart1k"]),
         ("RF20-VL (Exh.)", -0.25, None),
     ]
     yp = np.arange(len(pu_items))[::-1]
-    h_b = 0.36
+    h_b = 0.38
     for yi, (lbl, g10, g5) in zip(yp, pu_items):
         if g5 is not None:
-            ax_b2.barh(yi + h_b / 2, g10, height=h_b * 0.88, color=P_DARK if g10 >= 0.5 else P_HERO,
+            ax_b2.barh(yi + h_b / 2, g10, height=h_b * 0.86, color=P_DARK if g10 >= 0.5 else P_HERO,
                        ec=PAPER, lw=0.35, zorder=3)
-            ax_b2.barh(yi - h_b / 2, g5, height=h_b * 0.88, color=P_MID, ec=PAPER, lw=0.35, zorder=3)
-            if abs(g10) >= 0.25:
+            ax_b2.barh(yi - h_b / 2, g5, height=h_b * 0.86, color=P_MID, ec=PAPER, lw=0.35, zorder=3)
+            if lbl.startswith("UODD"):
+                ax_b2.text(g10 + 0.05, yi + 0.23, f"{g10:+.2f}", ha="left", va="center",
+                           fontsize=6.1, fontweight="bold", color=P_DARK)
+                ax_b2.text(g5 + 0.05, yi - 0.23, f"{g5:+.2f}", ha="left", va="center",
+                           fontsize=6.1, color=P_HERO)
+            elif lbl.startswith("DIOR"):
+                ax_b2.text(max(g10, g5) + 0.06, yi, f"{g10:+.2f} / {g5:+.2f}", ha="left", va="center",
+                           fontsize=6.1, fontweight="bold", color=P_DARK)
+            elif abs(g10) >= 0.25:
                 ax_b2.text(g10 + 0.06, yi + h_b / 2, f"{g10:+.2f}", ha="left", va="center",
-                           fontsize=6.2, fontweight="bold" if g10 >= 0.7 else "normal", color=P_DARK)
-            if abs(g5) >= 0.5:
-                ax_b2.text(g5 + 0.06, yi - h_b / 2, f"{g5:+.2f}", ha="left", va="center",
-                           fontsize=6.2, color=P_HERO)
+                           fontsize=6.1, color=P_DARK)
+            elif lbl == "DeepFish":
+                ax_b2.text(0.06, yi, "0.00", ha="left", va="center", fontsize=6.0, color=MUTED)
         else:
             ax_b2.barh(yi, g10, height=0.52, color=G_LIGHT, ec=CHARCOAL, lw=0.45, zorder=3)
-            ax_b2.text(g10 - 0.06, yi, f"{g10:+.2f}", ha="right", va="center", fontsize=6.2, color=MUTED)
+            ax_b2.text(g10 - 0.06, yi, f"{g10:+.2f}", ha="right", va="center", fontsize=6.1, color=MUTED)
 
     ax_b2.axvline(0.0, color=CHARCOAL, lw=0.70, zorder=4)
     p10 = plt.Rectangle((0, 0), 1, 1, fc=P_DARK, ec=PAPER, lw=0.3)

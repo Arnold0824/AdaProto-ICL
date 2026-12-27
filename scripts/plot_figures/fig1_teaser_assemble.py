@@ -196,7 +196,11 @@ def build_hud_left_calib(out_svg: Path, w_px: float, h_px: float) -> None:
     ax.tick_params(axis="y", length=0, pad=4.0)
     ax.set_xlim(-0.018, 0.232)
     ax.set_xticks([0.0, 0.08, 0.16])
-    ax.set_ylim(-0.55, 1.62)
+    ax.set_ylim(-0.55, 1.88)
+    l_o, = ax.plot([], [], marker="o", ls="none", ms=4.8, mfc=P_HERO, mec=PAPER, mew=0.45, label="Ours")
+    l_p, = ax.plot([], [], marker="o", ls="none", ms=4.6, mfc=PAPER, mec=CHARCOAL, mew=1.0, label="PriMP")
+    ax.legend(handles=[l_o, l_p], loc="upper right", bbox_to_anchor=(1.02, 1.06),
+              ncol=2, fontsize=6.2, handletextpad=0.15, columnspacing=0.60, frameon=False)
     ax.set_xlabel("Calibration Error ECE (lower is better)", fontsize=6.3, labelpad=2.4)
     ax.grid(True, axis="x", color=LIGHT_RULE, lw=0.35, zorder=0)
     for sp in ("top", "right", "left"):
@@ -240,15 +244,19 @@ def build_hud_center_fair_lite(out_svg: Path, w_px: float, h_px: float) -> None:
     ax.text(cd_v[1] + 1.0, y[1] - bh / 2, "2.53\u00d7 PriMP", ha="left", va="center", fontsize=6.1, fontweight="bold", color=P_DARK)
     ax.text(rf_v[1] + 1.0, y[1] + bh / 2, "1.87\u00d7", ha="left", va="center", fontsize=6.1, color=P_HERO)
     ax.text(cd_v[2] + 1.0, y[2] - bh / 2, "43.6 (1.7 GB)", ha="left", va="center", fontsize=6.1, color=P_DARK)
-    ax.text(cd_v[3] + 1.0, y[3] - bh / 2, "43.9 (0 VLM)", ha="left", va="center", fontsize=6.1, fontweight="bold", color=P_DARK)
-    ax.text(rf_v[3] + 1.0, y[3] + bh / 2, "36.9 > #1", ha="left", va="center", fontsize=6.1, fontweight="bold", color=P_HERO)
+    ax.text(cd_v[3] + 1.0, y[3] - bh / 2 - 0.06, "43.9 (0 VLM)", ha="left", va="center", fontsize=6.1, fontweight="bold", color=P_DARK)
+    ax.text(rf_v[3] + 1.0, y[3] + bh / 2 + 0.06, "36.9 > #1", ha="left", va="center", fontsize=6.1, fontweight="bold", color=P_HERO)
 
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=6.2, color=INK)
     ax.tick_params(axis="y", length=0, pad=3.5)
-    ax.set_xlim(0, 65)
+    ax.set_xlim(0, 68)
     ax.set_xticks([0, 20, 40, 60])
-    ax.set_ylim(-0.55, 3.65)
+    ax.set_ylim(-0.55, 4.48)
+    h_rf = plt.Rectangle((0, 0), 1, 1, fc=P_MID, ec="none")
+    h_cd = plt.Rectangle((0, 0), 1, 1, fc=P_DARK, ec="none")
+    ax.legend([h_rf, h_cd], ["RF20-VL", "CD-FSOD"], loc="upper right", bbox_to_anchor=(1.00, 1.05),
+              ncol=2, fontsize=6.2, handlelength=1.0, handletextpad=0.25, columnspacing=0.65, frameon=False)
     ax.set_xlabel("0-VLM mAP (RF20-VL / CD-FSOD)", fontsize=6.2, labelpad=2.4)
     ax.grid(True, axis="x", color=LIGHT_RULE, lw=0.35, zorder=0)
     for sp in ("top", "right", "left"):
@@ -278,18 +286,20 @@ def build_hud_right_leap(out_svg: Path, w_px: float, h_px: float) -> None:
 
     x = np.arange(4)
     ax.axhline(rf_ref, color=GRAY_MID, lw=0.65, ls=":", zorder=1)
-    ax.text(-0.20, rf_ref + 2.2, f"#1 ({rf_ref:.1f})", fontsize=6.2, color=MUTED, ha="left", va="bottom")
+    ax.text(-0.20, rf_ref + 2.2, "#1 (36.2)", fontsize=6.2, color=MUTED, ha="left", va="bottom")
     ax.axhline(cd_ref, color=CHARCOAL, lw=0.65, ls="--", zorder=1)
     ax.text(3.75, cd_ref - 1.9, f"CD-ViTO ({cd_ref:.1f})", fontsize=6.2, color=CHARCOAL, ha="right", va="top")
 
-    ax.plot(x, cd_vals, color=P_DARK, lw=1.40, ls="-", marker="D", ms=4.3, mfc=P_DARK, mec=PAPER, mew=0.4, zorder=5)
-    ax.plot(x, rf_vals, color=P_HERO, lw=1.20, ls="-.", marker="o", ms=4.2, mfc=PAPER, mec=P_HERO, mew=1.05, zorder=4)
+    l_cd, = ax.plot(x, cd_vals, color=P_DARK, lw=1.40, ls="-", marker="D", ms=4.3, mfc=P_DARK, mec=PAPER, mew=0.4, zorder=5, label="CD-FSOD")
+    l_rf, = ax.plot(x, rf_vals, color=P_HERO, lw=1.20, ls="-.", marker="o", ms=4.2, mfc=PAPER, mec=P_HERO, mew=1.05, zorder=4, label="RF20-VL")
+    ax.legend(handles=[l_cd, l_rf], loc="upper left", bbox_to_anchor=(-0.02, 1.04),
+              ncol=2, fontsize=6.2, handlelength=1.4, handletextpad=0.25, columnspacing=0.65, frameon=False)
 
     ax.text(3.18, cd_vals[-1] + 2.6, f"{cd_vals[-1]:.2f} (+14.4)", fontsize=6.2, fontweight="bold", color=P_DARK, ha="left", va="center")
     ax.text(3.18, rf_vals[-1] - 1.2, f"{rf_vals[-1]:.2f} (+2.6)", fontsize=6.2, fontweight="bold", color=P_HERO, ha="left", va="center")
 
     ax.set_xlim(-0.25, 4.95)
-    ax.set_ylim(8.0, 52.0)
+    ax.set_ylim(8.0, 56.0)
     ax.set_xticks(x)
     ax.set_xticklabels(["PriMP", "2-BB", "Vis-Only", "8B"], fontsize=6.2)
     ax.set_yticks([15, 30, 45])
@@ -420,14 +430,14 @@ def main() -> None:
 
     # Intuitive scene-anchored labels directly explaining every 3D instrument!
     d.mist_label(282, 86, 152, 24, "K=10 Support", tc=P_DARK, fs=17.0, bg_opacity=78)
-    d.mist_label(740, 108, 222, 24, "0-VLM Bypass (26.5%)", tc=P_HERO, fs=17.0, bg_opacity=78)
+    d.mist_label(732, 108, 240, 24, "0-VLM Bypass (26.5% CD)", tc=P_HERO, fs=17.0, bg_opacity=78)
 
     # Bottom-of-plinth intuitive stage tags (1-to-1 aligned directly underneath each 3D sculpture!)
     d.mist_label(72, 354, 248, 24, "DIOR Raw Text: F1 0.00", tc=CHARCOAL, fs=17.2, bg_opacity=80)
     d.mist_label(408, 348, 174, 38, "1. Self-Audit Gate\n(Drop Noisy Branch)", tc=P_DARK, fs=16.8, bg_opacity=80)
     d.mist_label(590, 348, 178, 38, "2. Box Tightening\nS-BMA (AP75 +2.14)", tc=P_DARK, fs=16.8, bg_opacity=80)
     d.mist_label(776, 348, 144, 38, "3. Selective 8B\n(OCR / Ambig.)", tc=P_DARK, fs=16.8, bg_opacity=80)
-    d.mist_label(956, 354, 380, 24, "DIOR: F1 1.00   \u00b7   Water-Meter: F1 0.61 (+30.9)", tc=P_DARK, fs=17.2, bold=True, bg_opacity=82)
+    d.mist_label(942, 354, 412, 24, "DIOR: F1 1.00  \u00b7  Water-Meter: +30.9 mAP (F1 0.61)", tc=P_DARK, fs=16.8, bold=True, bg_opacity=82)
 
     # Frameless captions directly above the 3 floating bottom SVG proofs
     d.mist_label(20, 428, 412, 28, "3.3\u00d7\u20134.5\u00d7 Calibration Error Reduction", tc=INK, fs=18.0, bold=False)

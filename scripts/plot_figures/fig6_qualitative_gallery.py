@@ -223,7 +223,7 @@ def main() -> None:
     cases_spec = [
         dict(
             key="rf20vl_water-meter_succ_01_id40",
-            title="Water-Meter", bm="RF20-VL", mod="Meter OCR", mech="OVERRIDE",
+            title="Water-Meter", bm="RF20-VL", mod="Meter OCR", mech="VLM OCR",
             xray=False, show_tags=False,
             loupe=dict(roi=(0.48, 0.48, 0.98, 0.66), inset=(0.44, 0.03, 0.53, 0.27),
                        zoom_tag="2.0\u00d7", conn_roi="bl", conn_ins="tl"),
@@ -244,7 +244,7 @@ def main() -> None:
         ),
         dict(
             key="cdfsod_DIOR_succ_01_id6861",
-            title="DIOR Aerial", bm="CD-FSOD", mod="Satellite", mech="CALIB_CLS",
+            title="DIOR Aerial", bm="CD-FSOD", mod="Satellite", mech="VLM Verify",
             xray=False, show_tags=True,
             loupe=dict(roi=(0.54, 0.33, 0.78, 0.64), inset=(0.03, 0.22, 0.42, 0.42),
                        zoom_tag="2.4\u00d7", conn_roi="bl", conn_ins="tr"),

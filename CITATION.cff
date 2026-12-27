@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use AdaProto-ICL in your research, please cite this work."
-title: "AdaProto-ICL: Training-Free Domain-Adaptive Visual-Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating"
+title: "AdaProto-ICL: Zero-Gradient Support-Audited Calibration and Vision-Saturation Gating for Cross-Domain Few-Shot Object Detection"
 type: software
 version: 1.0.0
 license: MIT
@@ -45,8 +45,8 @@ keywords:
   - vision-language models
 preferred-citation:
   type: article
-  title: "AdaProto-ICL: Training-Free Domain-Adaptive Visual-Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating"
-  journal: "Manuscript under review"
+  title: "AdaProto-ICL: Zero-Gradient Support-Audited Calibration and Vision-Saturation Gating for Cross-Domain Few-Shot Object Detection"
+  journal: "Knowledge-Based Systems (Manuscript under review)"
   year: 2026
   authors:
     - family-names: Li

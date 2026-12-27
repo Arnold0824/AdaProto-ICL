@@ -1,6 +1,6 @@
 # AdaProto-ICL
 
-**AdaProto-ICL: Training-Free Domain-Adaptive Visual–Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating**
+**AdaProto-ICL: Zero-Gradient Support-Audited Calibration and Vision-Saturation Gating for Cross-Domain Few-Shot Object Detection**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](requirements.txt)
@@ -78,7 +78,7 @@ All tables below are reproduced directly from [`experiments/paper_data/`](experi
 | 2024 | GroundingDINO-Base | ECCV 2024 | Zero-Shot Open-Vocab | 13.89 | — | — | Text detector baseline |
 | 2024 | CD-ViTO | ECCV 2024 | Gradient Fine-Tuned (`ViT-L/14`) | 29.62 | — | — | Published 6-domain mean (`29.6`) |
 | 2026 | PriMP | *Knowledge-Based Systems* 2026 | Training-Free (2-BB) | 14.09 | — | — | `GDINO-B + DINOv2-L`; `ECE=0.1749` |
-| 2026 | **AdaProto-ICL (2-BB, Ours)** | Controlled 2-Backbone | Training-Free (Same 2-BB as PriMP) | 35.65 | — | — | `2.53× PriMP`; `+6.03` vs. CD-ViTO (`6/0/0`) |
+| 2026 | **AdaProto-ICL (2-BB, Ours)** | Controlled 2-Backbone | Training-Free (Same 2-BB as PriMP) | 35.65 | — | — | `2.53× PriMP (6/0/0)`; `+6.03` vs. CD-ViTO (`4/0/2`, $p=0.3125$) |
 | 2026 | **AdaProto-ICL (Legacy, Ours)** | Pre-2024 3-Backbone | Training-Free (0 VLM) | 32.71 | — | — | `2.32× PriMP`; `6/0/0` |
 | 2026 | **AdaProto-ICL-Lite (300M, Ours)** | Lightweight (`1.7 GB` VRAM) | Training-Free (0 VLM, `23×` smaller) | 43.55 | 67.33 | 44.47 | Indistinguishable from 7B ($p=0.219$) |
 | 2026 | **AdaProto-ICL (Vision-Only, Ours)** | Pure Vision (`DINOv3-7B`) | Training-Free (0 VLM) | 43.94 | 67.80 | 45.05 | `+14.32` vs. CD-ViTO; `ECE=0.0391` |
@@ -87,7 +87,7 @@ All tables below are reproduced directly from [`experiments/paper_data/`](experi
 
 ### 3. CD-FSOD 54-Episode 3-Seed Scaling (`1 / 5 / 10-Shot × 3 Seeds`, Mean ± Std)
 
-| Shot | CD-ViTO (Fine-Tuned) | AdaProto-ICL (2-BB) | AdaProto-ICL (Legacy) | AdaProto-ICL (Vision-Only, w/ PU) | AdaProto-ICL (Vision-Only, w/o PU) | PU Net Gain |
+| Shot | CD-ViTO (Fine-Tuned) | AdaProto-ICL (2-BB) | AdaProto-ICL (Legacy-Clean, 3-BB) | AdaProto-ICL (Vision-Only, w/ PU) | AdaProto-ICL (Vision-Only, w/o PU) | PU Net Gain |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1-shot** | 17.8 | 24.32 ± 2.58 | 24.34 ± 3.03 | **28.86 ± 3.43** | 29.31 ± 3.54 | −0.45 |
 | **5-shot** | 26.2 | 34.59 ± 1.24 | 35.16 ± 1.38 | **41.52 ± 0.91** | 41.21 ± 1.05 | +0.31 |
@@ -127,6 +127,12 @@ All tables below are reproduced directly from [`experiments/paper_data/`](experi
 
 <p align="center">
   <img src="assets/fig5_pareto_sensitivity.png" alt="VLM Query Budget Pareto Frontier and Hyperparameter Stability" width="100%" />
+</p>
+
+### Head-to-Head Qualitative Comparison vs. SOTA Baselines
+
+<p align="center">
+  <img src="assets/fig6_qualitative_gallery.jpg" alt="Five-Domain Qualitative Comparison Against PriMP and DetPO (Gemini-3)" width="100%" />
 </p>
 
 ---
@@ -282,9 +288,9 @@ If you find AdaProto-ICL helpful in your research, please consider citing:
 
 ```bibtex
 @article{li2026adaprotoicl,
-  title   = {AdaProto-ICL: Training-Free Domain-Adaptive Visual--Textual In-Context Object Detection via Debiased Dense Prototypes and Leave-One-Out Reliability Gating},
+  title   = {AdaProto-ICL: Zero-Gradient Support-Audited Calibration and Vision-Saturation Gating for Cross-Domain Few-Shot Object Detection},
   author  = {Li, Runlin and Yin, Mingxu and Liu, Rui and Peng, Qin and Wen, Qiang and Wang, Xiaofang},
-  journal = {Manuscript under review},
+  journal = {Knowledge-Based Systems (Manuscript under review)},
   year    = {2026}
 }
 ```

@@ -98,16 +98,16 @@ def render_photo_anchor(out_png: Path, raw_path: Path, w_px: float, h_px: float,
 
 
 def render_real_pav_mini(out_png: Path, w_px: float, h_px: float) -> None:
-    """450 DPI crisp monotonic PAV step curve inside PU-LOO-Gate with ample margins (0 clipping)."""
+    """450 DPI crisp monotonic Platt logistic calibration curve inside PU-LOO-Gate (0 clipping)."""
     apply_mini_mpl_style()
     fig = plt.figure(figsize=(w_px / 200.0, h_px / 200.0), dpi=450)
     # Generous left=0.38, bottom=0.43 guarantees both 'Prob.' and 'Score s' are 100% unclipped
     ax = fig.add_axes([0.38, 0.43, 0.56, 0.51])
-    xs = np.array([0.04, 0.22, 0.22, 0.44, 0.44, 0.66, 0.66, 0.84, 0.84, 0.98])
-    ys = np.array([0.04, 0.04, 0.20, 0.20, 0.48, 0.48, 0.78, 0.78, 0.94, 0.94])
+    xs = np.linspace(0.02, 0.98, 120)
+    ys = 1.0 / (1.0 + np.exp(-8.5 * (xs - 0.50)))
     ax.plot([0, 1], [0, 1], color=STD_BD, lw=0.55, ls=":", zorder=1)
     ax.fill_between(xs, 0, ys, color=P_TINT, alpha=0.62, zorder=2)
-    ax.step(xs, ys, where="post", color=P_HERO, lw=1.35, zorder=4)
+    ax.plot(xs, ys, color=P_HERO, lw=1.45, zorder=4)
     ax.set_xlim(0, 1.03)
     ax.set_ylim(0, 1.06)
     ax.set_xticks([0, 1])
@@ -250,9 +250,9 @@ def main() -> None:
 
     bdata = json.loads(VIS_BOXES.read_text(encoding="utf-8"))["cases"]
     c_dior = bdata["cdfsod_DIOR_succ_01_id6861"]
-    c_sup = bdata["cdfsod_ArTaxOr_succ_02_idc67d407fa0323e44f29df100e8339b94"]
+    c_sup = bdata["cdfsod_DIOR_succ_02_id6689"]
 
-    render_photo_anchor(sup_png, VIS_RAW / "cdfsod_ArTaxOr_succ_02_idc67d407fa0323e44f29df100e8339b94.png",
+    render_photo_anchor(sup_png, VIS_RAW / "cdfsod_DIOR_succ_02_id6689.png",
                         108, 72, boxes=c_sup["gt"]["boxes_xyxy"], orig_size=tuple(c_sup["orig_size"]), box_color=P_HERO)
     render_photo_anchor(qry_png, VIS_RAW / "cdfsod_DIOR_succ_01_id6861.png",
                         122, 122, boxes=c_dior["raw_text"]["boxes_xyxy"], orig_size=tuple(c_dior["orig_size"]),
@@ -293,8 +293,8 @@ def main() -> None:
     # Aligned centers: 281 (Multi-Source), 488 (MP-DLDA), 654 (PU-LOO-Gate), 844 (S-BMA), 1050 (Audit -> Sat.?)
     sup_chips = [
         (194, 174, "Area + LOO Trigger", "Rescue flags", PAPER, STD_BD, INK),
-        (416, 144, "Mask + LW Fit", None, P_WASH, P_MID, P_DARK),
-        (582, 144, "PU-LOO + PAV", None, P_WASH, P_MID, P_DARK),
+        (410, 156, "Mask + Shrink.", None, P_WASH, P_MID, P_DARK),
+        (582, 144, "PU-LOO + Platt", None, P_WASH, P_MID, P_DARK),
         (774, 140, "OOF Margin", None, PAPER, STD_BD, INK),
         (950, 200, "VLM Support Audit", None, PAPER, CHARCOAL, INK),
     ]
@@ -308,10 +308,10 @@ def main() -> None:
             nx = sup_chips[idx_s + 1][0]
             b.line([(sx + sw, SUP_Y + SUP_H / 2), (nx, SUP_Y + SUP_H / 2)], ec=P_HERO, sw=1.25)
 
-    b.math_svg(488, SUP_Y + 40, r"$\{\boldsymbol{\mu}_c\},\,\boldsymbol{\Sigma}_{\mathrm{lw}}^{-1}$", tc=P_DARK, fontsize_pt=7.9)
-    b.math_svg(654, SUP_Y + 40, r"$w_b,\ g_b(\cdot)$", tc=P_DARK, fontsize_pt=8.1)
-    b.math_svg(844, SUP_Y + 40, r"$\Delta_b$", tc=INK, fontsize_pt=8.2)
-    b.math_svg(1050, SUP_Y + 40, r"$\max\mathrm{LOO} \ge \tau_{\mathrm{vs}}$?", tc=P_DARK, fontsize_pt=8.0)
+    b.math_svg(488, SUP_Y + 40, r"$\{\tilde{\mathbf{p}}_c\},\,\boldsymbol{\Sigma}_{\mathrm{reg}}^{-1/2},\,\mathbf{W}$", tc=P_DARK, fontsize_pt=7.3)
+    b.math_svg(654, SUP_Y + 40, r"$w_m,\ \phi_m(\cdot)$", tc=P_DARK, fontsize_pt=8.0)
+    b.math_svg(844, SUP_Y + 40, r"$\hat{\boldsymbol{\delta}}_m$", tc=INK, fontsize_pt=8.2)
+    b.math_svg(1050, SUP_Y + 40, r"$\max\mathrm{AP}_m^{\mathrm{LOO}} \ge \tau_{\mathrm{vs}}$?", tc=P_DARK, fontsize_pt=7.7)
 
     # =========================================================================
     # MAIN UNIFIED FROZEN 0-GRADIENT QUERY SPINE (y = 198..516, symmetric anchors)
@@ -380,20 +380,20 @@ def main() -> None:
             b.rect("03_Cards_Operators", gx0 + c_ * 15, gy0 + r_ * 15, 13, 13,
                    fc=P_HERO if is_fg else STD_BG, ec=PAPER, sw=0.5, arc_px=2)
     # Single clean line (zero wrapping!) with generous gap before formula box
-    b.label(M1X + 6, M1Y + 154, M1W - 12, 22, "FG mask + LW", tc=MUTED, fs=FS_BODY)
+    b.label(M1X + 6, M1Y + 154, M1W - 12, 22, "FG mask + Dual-LDA", tc=MUTED, fs=16.8)
     b.rect("03_Cards_Operators", M1X + 8, M1Y + 190, M1W - 16, 44, fc=P_TINT, ec=P_MID, sw=0.9, arc_px=5)
-    b.math_svg(M1X + M1W / 2, M1Y + 212, r"$s_b = \mathbf{z}^\top \boldsymbol{\Sigma}_{\mathrm{lw}}^{-1}\boldsymbol{\mu}_c$",
-               tc=P_DARK, fontsize_pt=8.0)
+    b.math_svg(M1X + M1W / 2, M1Y + 212, r"$s_{\mathrm{vis}}(\mathbf{q}, c) \rightarrow s_{\mathrm{coup}}$",
+               tc=P_DARK, fontsize_pt=7.5)
 
     # Inner Card 2B: PU-LOO-Gate (x=582..726, center 654)
     M2X, M2Y, M2W, M2H = 582.0, S2Y + 46, 144.0, 256.0
     b.rect("03_Cards_Operators", M2X, M2Y, M2W, M2H, fc=PAPER, ec=P_MID, sw=1.05, arc_px=7)
     b.label(M2X + 6, M2Y + 10, M2W - 12, 22, "PU-LOO-Gate", tc=P_DARK, fs=FS_TITLE, bold=True)
-    b.label(M2X + 6, M2Y + 35, M2W - 12, 20, "0-Grad PAV", tc=MUTED, fs=FS_BODY)
+    b.label(M2X + 6, M2Y + 35, M2W - 12, 20, "0-Grad Platt", tc=MUTED, fs=FS_BODY)
     b.image_png(M2X + 10, M2Y + 56, 124, 98, pav_png)
-    b.label(M2X + 6, M2Y + 158, M2W - 12, 22, "Branch weight", tc=MUTED, fs=FS_BODY)
+    b.label(M2X + 6, M2Y + 158, M2W - 12, 22, "Stream weight", tc=MUTED, fs=FS_BODY)
     b.rect("03_Cards_Operators", M2X + 8, M2Y + 190, M2W - 16, 44, fc=P_TINT, ec=P_MID, sw=0.9, arc_px=5)
-    b.math_svg(M2X + M2W / 2, M2Y + 212, r"$p_b = g_b(s_b),\ w_b$", tc=P_DARK, fontsize_pt=8.1)
+    b.math_svg(M2X + M2W / 2, M2Y + 212, r"$\hat{p}_m = \phi_m(s_m),\ w_m$", tc=P_DARK, fontsize_pt=7.5)
 
     b.line([(M1X + M1W, M1Y + M1H / 2), (M2X, M1Y + M1H / 2)], ec=P_HERO, sw=1.40, layer="05_Typography")
 
@@ -441,7 +441,7 @@ def main() -> None:
     b.line([(GX, GY + 30), (GX, 439), (V_X, 439)], ec=CHARCOAL, sw=1.45)
     b.rect("03_Cards_Operators", V_X, V_Y, V_W, V_H, fc=PAPER, ec=CHARCOAL, sw=1.20, arc_px=8)
     b.label(V_X + 4, V_Y + 8, V_W - 8, 22, "VS-U-Judge", tc=INK, fs=FS_TITLE, bold=True)
-    b.label(V_X + 4, V_Y + 30, V_W - 8, 20, "8B (K=16)", tc=MUTED, fs=FS_BODY)
+    b.label(V_X + 4, V_Y + 30, V_W - 8, 20, "8B (Kcrop=16)", tc=MUTED, fs=16.8)
     for ri, (rtag, rfc, rec) in enumerate([
         ("CALIB_EX", P_WASH, P_MID),
         ("CALIB_CLS", P_TINT, P_HERO),
